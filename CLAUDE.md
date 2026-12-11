@@ -10,7 +10,7 @@ Orah is an open source AI companion; the assistant is named Deb. Start with [doc
 2. Users and scope (`docs/01-users-and-scope.md`) ✅ draft
 3. Threat model (`docs/02-threat-model.md`) ✅ first pass
 4. Architecture (`docs/03-architecture/`) ✅ overview, data model, memory, code structure
-5. ADRs (`docs/adr/`) 🟡 0001 to 0018 so far; still to decide: Deb's voice (listening test, ADR 0016), web search provider, running costs
+5. ADRs (`docs/adr/`) 🟡 0001 to 0019 so far; still to decide: Deb's voice (listening test, ADR 0016), running costs
 6. Engineering standards (`docs/04-engineering-standards.md`)
 7. Roadmap (`docs/05-roadmap.md`)
 8. Open source readiness (license, CONTRIBUTING, SECURITY, code of conduct), then make the GitHub repo public (it starts private)

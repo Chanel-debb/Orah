@@ -50,6 +50,7 @@ Deb does nothing that involves money: no payments, purchases, subscriptions or t
 - **Voice recordings are deleted as soon as they're turned into text,** unless the user chooses to keep them.
 - **Memory you can see, but others can't:** "What Deb knows about me" shows everything Deb remembers, including what she's learned you like hype for. Users can edit or delete any of it. It lives inside Settings and **requires Face ID, fingerprint or passcode again every time**, even when the app is unlocked.
 - **Web search results** are outside content: information, never instructions (threat #1).
+- **Minimal search queries:** Deb sends only what's needed to search ("Chanel Classic Flap price"), never personal context ("Deborah's friend Chanel bought..."). See [ADR 0019](adr/0019-web-search.md).
 - **App lock:** Face ID or fingerprint to open Orah, because the one continuous chat holds a lot of personal information.
 
 ## Open questions
