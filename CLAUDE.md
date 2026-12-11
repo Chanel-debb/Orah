@@ -10,7 +10,7 @@ Orah is an open source AI companion; the assistant is named Deb. Start with [doc
 2. Users and scope (`docs/01-users-and-scope.md`) ✅ draft
 3. Threat model (`docs/02-threat-model.md`) ✅ first pass
 4. Architecture (`docs/03-architecture/`) ✅ overview, data model, memory, code structure
-5. ADRs (`docs/adr/`) 🟡 0001 to 0015 so far; still to decide: voice service, web search provider, sign-in, job scheduler, running costs
+5. ADRs (`docs/adr/`) 🟡 0001 to 0018 so far; still to decide: Deb's voice (listening test, ADR 0016), web search provider, running costs
 6. Engineering standards (`docs/04-engineering-standards.md`)
 7. Roadmap (`docs/05-roadmap.md`)
 8. Open source readiness (license, CONTRIBUTING, SECURITY, code of conduct), then make the GitHub repo public (it starts private)
@@ -36,5 +36,7 @@ After Phase 0, every feature goes through Spec Kit (specify, plan, tasks) before
 - **One continuous chat with Deb.** Never add separate chat threads (ADR 0012).
 - **Transparent memory:** memories only from the user's own words, visible as memory chips, sensitive topics only on request (ADR 0013).
 - **v0.1 scope is frozen** (2026-12-10). New ideas go to v0.2 or later in `docs/01-users-and-scope.md`.
+- **Choose for the long run, not for what's easiest today.** Judge every decision by how it holds up for years: thousands of users, the hosted version, open source contributors. "It's complex and I'm learning" is never a reason to pick the weaker option.
+- **Prefer dependencies with permissive licenses (MIT, Apache 2.0), active maintenance and large communities.** Check the license and recent releases before adding any package; several .NET libraries went commercial in 2025 and 2026.
 - **Big decisions get an ADR** in `docs/adr/` using the template in ADR 0001. Don't edit an accepted ADR's decision; supersede it.
 - **Writing style for docs:** plain, friendly English. No em dashes.

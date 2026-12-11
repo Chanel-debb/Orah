@@ -59,6 +59,6 @@ Everything points **inward** to Core. Core points at nothing.
 
 ## Decided later (in step 5 or the first specs)
 
-- The job scheduling library for the Worker
+- ~~The job scheduling library for the Worker~~ Decided: Quartz.NET + Wolverine ([ADR 0018](../adr/0018-scheduling-and-background-work.md)), in adapter projects such as `Orah.Adapters.Quartz` and `Orah.Adapters.Wolverine`
 - The exact React Native libraries (navigation, audio, the Aura's canvas)
 - CI setup (in engineering standards, step 6)
