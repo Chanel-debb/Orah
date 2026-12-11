@@ -1,0 +1,45 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+# macOS
+.DS_Store
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# .NET
+bin/
+obj/
+*.user
+TestResults/
+
+# Node / Expo / React Native
+node_modules/
+.expo/
+dist/
+web-build/
+*.tsbuildinfo
+npm-debug.*
+yarn-error.*
+
+# Native builds (Expo generates these)
+ios/Pods/
+android/.gradle/
+android/build/
+*.ipa
+*.apk
+*.aab
+
+# Logs
+*.log

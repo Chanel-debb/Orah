@@ -1,0 +1,51 @@
+# Orah
+
+**Orah** (pronounced like *aura*) is an open source AI companion that's in your corner. **Deb** hypes you up, keeps your day on track, and looks out for you, by voice, wherever you are.
+
+> **Deb + Orah = Deborah.** The project is Orah. Your assistant is Deb by default, and you can rename yours.
+
+## Status
+
+🧭 **Phase 0: planning.** No code yet, on purpose. We're designing the foundations (vision, scope, security, architecture and decisions) before writing a single line, so Orah is built to last.
+
+## Planned for v0.1
+
+- The Orah app on iPhone, Android and web
+- **The Aura:** Deb's living presence on the home screen. It moves with her voice and takes on your mood's color
+- A mood button, so Deb knows how you feel before you say a word
+- Chat with Deb like WhatsApp: text or voice notes, and she replies with voice notes in her own voice
+- Deb flows with the conversation, remembers you and your people, and can look things up
+- Hype notifications Deb *speaks*, even on a locked phone: "Gym in 30, let's get built 💪"
+
+See the full release plan in [docs/01-users-and-scope.md](docs/01-users-and-scope.md).
+
+## Stack (planned)
+
+| Part | Choice | Why |
+|------|--------|-----|
+| Apps | React Native + Expo (iOS, Android, web) | [ADR 0004](docs/adr/0004-apps-react-native-expo.md) |
+| Brain | C# / .NET + Microsoft Agent Framework | [ADR 0003](docs/adr/0003-backend-dotnet-agent-framework.md) |
+| Data and memory | PostgreSQL + pgvector | [ADR 0005](docs/adr/0005-data-postgres-pgvector.md) |
+| Hosting | AWS (self-hosters: anywhere that runs containers) | [ADR 0006](docs/adr/0006-hosting-aws.md) |
+| Architecture | Ports and adapters, modular monolith | [ADR 0007](docs/adr/0007-ports-and-adapters.md) |
+
+## Docs
+
+| Doc | What's in it |
+|-----|--------------|
+| [00. Vision and principles](docs/00-vision.md) | What Orah is, the 6 principles, what it will never do |
+| [01. Users and scope](docs/01-users-and-scope.md) | Who it's for, platforms, v0.1 to v0.3 and beyond |
+| [02. Threat model](docs/02-threat-model.md) | What could go wrong, permission levels, deletion and money rules |
+| [03. Architecture](docs/03-architecture/overview.md) | The big picture, the modules, and how a voice note and a hype notification travel through Orah |
+| [03. Data model](docs/03-architecture/data-model.md) | What Orah stores, the one continuous chat, and the 15-day trash |
+| [03. Memory](docs/03-architecture/memory.md) | What Deb remembers, how she decides, memory chips, and sensitive topics |
+| [03. Code structure](docs/03-architecture/code-structure.md) | How the repo, the .NET projects and the tests are laid out |
+| [Architecture decisions](docs/adr/) | Every big decision and the reasoning behind it |
+
+## How Orah is built
+
+Designed and built by Deborah, with Claude as a pair programmer and reviewer.
+
+## License
+
+To be decided before the first public release (see [ADR 0002](docs/adr/0002-self-hosted-now-hosted-later.md) for why this choice matters).
