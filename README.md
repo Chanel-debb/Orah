@@ -26,7 +26,7 @@ See the full release plan in [docs/01-users-and-scope.md](docs/01-users-and-scop
 | Apps | React Native + Expo (iOS, Android, web) | [ADR 0004](docs/adr/0004-apps-react-native-expo.md) |
 | Brain | C# / .NET + Microsoft Agent Framework | [ADR 0003](docs/adr/0003-backend-dotnet-agent-framework.md) |
 | Data and memory | PostgreSQL + pgvector | [ADR 0005](docs/adr/0005-data-postgres-pgvector.md) |
-| Hosting | AWS (self-hosters: anywhere that runs containers) | [ADR 0006](docs/adr/0006-hosting-aws.md) |
+| Hosting | AWS, in stages (self-hosters: anywhere that runs containers) | [ADR 0006](docs/adr/0006-hosting-aws.md), [ADR 0020](docs/adr/0020-deployment-stages-and-running-costs.md) |
 | Architecture | Ports and adapters, modular monolith | [ADR 0007](docs/adr/0007-ports-and-adapters.md) |
 
 ## Docs
