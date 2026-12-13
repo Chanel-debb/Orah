@@ -32,9 +32,9 @@ flowchart LR
 |------|--------|
 | 1 to 6: vision, scope, threat model, architecture, ADRs, engineering standards | ✅ |
 | 7: this roadmap | ✅ |
-| 8: open source readiness (license, CONTRIBUTING, SECURITY, code of conduct), then make the repo public | Next |
+| 8: open source readiness (license, CONTRIBUTING, SECURITY, code of conduct), then make the repo public | ✅ |
 
-Making the repo public also switches on the free GitHub protections from [04-engineering-standards.md](04-engineering-standards.md): branch protection, secret scanning with push protection, and CodeQL.
+The repo is public, so the free GitHub protections from [04-engineering-standards.md](04-engineering-standards.md) are on: a ruleset on `main`, secret scanning with push protection, Dependabot alerts and private vulnerability reporting. CodeQL gets switched on with the first code, since it needs code to scan.
 
 ## Foundations in code (about 3 to 5 weeks of work)
 
