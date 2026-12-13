@@ -25,6 +25,7 @@ Orah/
 ├── tests/
 │   ├── Orah.Core.Tests/           # unit tests with fake adapters
 │   ├── Orah.Architecture.Tests/   # fails the build if Core depends on an adapter
+│   ├── Orah.Integration.Tests/    # real PostgreSQL in a container: migrations, row-level security, adapters
 │   └── Orah.Evals/                # tests of how Deb behaves (tone, memory rules, safety)
 ├── docs/
 ├── specs/                         # Spec Kit features
