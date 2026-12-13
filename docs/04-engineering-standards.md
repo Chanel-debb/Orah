@@ -11,6 +11,7 @@ Last updated: 2026-12-12
   - `feat/hype-scheduling`, `fix/mood-reset-time`, `docs/privacy-screen`, `test/memory-rules`, `refactor/voice-port`, `chore/update-packages`
 - **One PR, one change.** Small PRs are easier to review and easier to undo.
 - **Squash merge.** Each PR becomes one commit on `main`, and the PR title is that commit's message. Delete the branch after merging.
+- **Outside contributors sign the CLA** on their first PR ([ADR 0023](adr/0023-licensing-agpl-and-cla.md)). The CLA bot blocks the merge until they do.
 - **Branch protection on `main`:** require a PR, require CI to pass, no force pushes, no deletion. GitHub only offers this on private repos with a paid plan, so it gets switched on when the repo goes public at the end of Phase 0, before any code is written.
 
 ## 2. Commit messages and versions
@@ -92,6 +93,7 @@ Every PR gets reviewed before it merges. Deborah writes the core logic; Claude r
 - App: type check, lint, run tests
 - Check that the generated TypeScript API client is up to date (section 10)
 - Scan for secrets (gitleaks)
+- Check that every contributor has signed the CLA, and that every file has a license (`reuse lint`)
 - Once the repo is public: CodeQL code scanning (C# and TypeScript) and dependency review, both free for public repos
 
 **On `main`:** everything above, plus building the container images.
@@ -173,7 +175,7 @@ Logs, error reports and traces are where private data usually leaks. So:
 
 From [CLAUDE.md](../CLAUDE.md), made concrete:
 
-- **Permissive licenses only** (MIT, Apache 2.0, BSD) until Orah's own license is chosen in step 8. Check the license of the exact version, not just the project's reputation.
+- **Permissive licenses only** (MIT, Apache 2.0, BSD), in the server and the apps. They work with all of Orah's licenses ([ADR 0023](adr/0023-licensing-agpl-and-cla.md)) and keep the option of loosening Orah's own licenses later. Check the license of the exact version, not just the project's reputation.
 - **Actively maintained with a real community.** Look at recent releases, open issues and who maintains it.
 - **Fewer is better.** If it's a few lines, write it ourselves.
 - **Big or hard-to-swap dependencies get an ADR.**

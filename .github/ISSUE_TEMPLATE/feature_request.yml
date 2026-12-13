@@ -1,0 +1,27 @@
+name: Feature idea
+description: Suggest something Deb could do.
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! v0.1 is frozen, so new ideas are considered for v0.2 or later. The roadmap is in docs/05-roadmap.md.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would this help with?
+      description: Describe the moment in your day where Deb could help.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would Deb do?
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy and safety
+      description: Would this need new data, a new outside service or new permissions? Anything that could go wrong?

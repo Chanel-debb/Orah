@@ -29,6 +29,7 @@ See the full release plan in [docs/01-users-and-scope.md](docs/01-users-and-scop
 | Hosting | AWS, in stages (self-hosters: anywhere that runs containers) | [ADR 0006](docs/adr/0006-hosting-aws.md), [ADR 0020](docs/adr/0020-deployment-stages-and-running-costs.md) |
 | Architecture | Ports and adapters, modular monolith | [ADR 0007](docs/adr/0007-ports-and-adapters.md) |
 | Deb's voice | ElevenLabs for the hosted app; an open voice for Private mode and self-hosting | [ADR 0016](docs/adr/0016-voice-services.md) |
+| Licenses | AGPL for all code, CC BY 4.0 for docs, a CLA for contributions | [ADR 0023](docs/adr/0023-licensing-agpl-and-cla.md) |
 | Privacy | Claude on Amazon Bedrock with zero retention, hearing on the phone, optional Private mode | [ADR 0021](docs/adr/0021-privacy-architecture.md) |
 
 ## Docs
@@ -51,6 +52,16 @@ See the full release plan in [docs/01-users-and-scope.md](docs/01-users-and-scop
 
 Designed and built by Deborah, with Claude as a pair programmer and reviewer.
 
+## Contributing
+
+Ideas, bug reports and docs fixes are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and please follow the [code of conduct](CODE_OF_CONDUCT.md). Found a security problem? See [SECURITY.md](SECURITY.md).
+
 ## License
 
-To be decided before the first public release (see [ADR 0002](docs/adr/0002-self-hosted-now-hosted-later.md) for why this choice matters).
+Orah is open source ([ADR 0023](docs/adr/0023-licensing-agpl-and-cla.md)):
+
+- **Code** (server and apps): [AGPL-3.0-only](LICENSES/AGPL-3.0-only.txt)
+- **Docs:** [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
+- **Contributions:** contributors sign the [CLA](CLA.md) once
+
+See [LICENSING.md](LICENSING.md) for what that means in plain English, and [TRADEMARKS.md](TRADEMARKS.md) for using the names "Orah" and "Deb".

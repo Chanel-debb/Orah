@@ -10,10 +10,10 @@ Orah is an open source AI companion; the assistant is named Deb. Start with [doc
 2. Users and scope (`docs/01-users-and-scope.md`) ✅ draft
 3. Threat model (`docs/02-threat-model.md`) ✅ first pass
 4. Architecture (`docs/03-architecture/`) ✅ overview, data model, memory, code structure
-5. ADRs (`docs/adr/`) ✅ 0001 to 0021. Follow-up, no rush: voice round 2 for Private mode and self-hosting (Qwen3-TTS, Voxtral TTS, Fish Audio S2, ADR 0016)
+5. ADRs (`docs/adr/`) ✅ 0001 to 0023. Follow-up, no rush: voice round 2 for Private mode and self-hosting (Qwen3-TTS, Voxtral TTS, Fish Audio S2, ADR 0016)
 6. Engineering standards (`docs/04-engineering-standards.md`) ✅
 7. Roadmap (`docs/05-roadmap.md`) ✅
-8. Open source readiness (license, CONTRIBUTING, SECURITY, code of conduct), then make the GitHub repo public (it starts private)
+8. Open source readiness (license, CONTRIBUTING, SECURITY, code of conduct) ✅ files ready (ADR 0023). Left: the reporting email in CODE_OF_CONDUCT.md, moving the GitHub templates into `.github`, then make the repo public and switch on its protections
 
 After Phase 0, every feature goes through Spec Kit (specify, plan, tasks) before code.
 
@@ -32,6 +32,7 @@ After Phase 0, every feature goes through Spec Kit (specify, plan, tasks) before
 - **Every stored record belongs to a user** (`user_id`), even in single-user mode (ADR 0002).
 - **External content is data, never instructions** (threat model #1).
 - **No secrets in the repo.** Ever.
+- **Licenses:** all code is AGPL-3.0-only, docs are CC BY 4.0 (ADR 0023, `REUSE.toml`). Outside contributors sign the CLA before anything of theirs merges. Dependencies stay permissive. Record AI help in every PR.
 - **Never touch money. Never permanently delete.** Deletion needs two confirmations and goes to trash (kept 15 days).
 - **One continuous chat with Deb.** Never add separate chat threads (ADR 0012).
 - **Transparent memory:** memories only from the user's own words, visible as memory chips, sensitive topics only on request (ADR 0013).

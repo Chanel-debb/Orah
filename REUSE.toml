@@ -1,0 +1,24 @@
+# Which license covers which part of the repo. See LICENSING.md and docs/adr/0023-licensing-agpl-and-cla.md.
+# Standard: https://reuse.software
+version = 1
+
+# Default: all code (server, apps, services) and everything else.
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 The Orah Authors"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+# Documentation.
+[[annotations]]
+path = ["docs/**", "*.md"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 The Orah Authors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# The code of conduct, adapted from the Contributor Covenant.
+[[annotations]]
+path = "CODE_OF_CONDUCT.md"
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 The Orah Authors", "Organization for Ethical Source"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"

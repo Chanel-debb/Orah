@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in Orah isn't working as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Never paste real conversations, voice notes, memories or other personal data here.** Describe them in general terms instead.
+        Security problem? Don't use this form. See SECURITY.md.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What went wrong, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+      placeholder: |
+        1. Open the chat
+        2. Send a voice note
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where did it happen?
+      multiple: true
+      options:
+        - iPhone or iPad
+        - Android
+        - Web
+        - Server or self-hosting setup
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v0.1.0, or the commit you're running
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Check that they contain no private content before attaching them.
