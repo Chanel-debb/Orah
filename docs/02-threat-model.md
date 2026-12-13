@@ -1,6 +1,6 @@
 # 02. Threat Model
 
-> Status: Draft v0.1 · Last updated: 2026-12-10 · Owner: Deborah
+> Status: Draft v0.1 · Last updated: 2026-12-12 · Owner: Deborah
 >
 > This is the first pass. It gets deeper once the architecture (step 4) is drawn, so every threat maps to a specific component.
 
@@ -23,7 +23,8 @@
 | 6 | **A check-in fails silently** | The server is down at 10am, so nobody gets alerted. | Health monitoring that alerts if check-ins stop running. A clear note that Orah is not an emergency service. |
 | 7 | **Bad plugins (later)** | A community skill quietly copies your data. | Each plugin declares what it can access, and you approve it like app permissions. |
 | 8 | **Voice spoofing (later)** | Someone uses a cloned copy of your voice. | Voice ID tells Deb *who's talking*; it is not a password. Sensitive actions still need confirmation on your phone. |
-| 9 | **Your data reaches the AI provider** | Conversations are sent to the model provider to generate replies. | Say so plainly in the privacy docs. Use the provider's strictest data settings. Keep the model as a swappable adapter so a local model can be used. |
+| 9 | **Your data reaches outside AI services** | Conversations are sent to a model or voice provider to generate replies. | Layered privacy ([ADR 0021](adr/0021-privacy-architecture.md)): Claude on Amazon Bedrock with zero retention (Anthropic has no access), hearing on the phone, training off everywhere, the minimum sent, and an optional Private mode on verifiable confidential computing. The app's "Who hears what" screen shows each service and its trust level. |
+| 10 | **An outside provider changes its terms or is breached** | A provider starts keeping or training on data. | Zero retention, so there's little to breach. Every provider is an adapter that can be swapped. ADR 0021's review triggers mean an immediate re-check. |
 
 ## Permission levels
 
@@ -47,7 +48,11 @@ Deb does nothing that involves money: no payments, purchases, subscriptions or t
 
 ## Privacy defaults
 
+- **Privacy we can prove:** Orah never promises privacy it can't back up. Each part of Deb is labeled Promise, Contract or Proof in the "Who hears what" screen ([ADR 0021](adr/0021-privacy-architecture.md)).
+- **Voice notes are transcribed on the phone where possible,** so the audio never leaves it.
 - **Voice recordings are deleted as soon as they're turned into text,** unless the user chooses to keep them.
+- **Locked memory vault:** memories and chat history are encrypted with per-user keys, so a database leak alone isn't readable.
+- **Encrypted notifications:** Apple and Google deliver notification contents encrypted, and the phone decrypts them.
 - **Memory you can see, but others can't:** "What Deb knows about me" shows everything Deb remembers, including what she's learned you like hype for. Users can edit or delete any of it. It lives inside Settings and **requires Face ID, fingerprint or passcode again every time**, even when the app is unlocked.
 - **Web search results** are outside content: information, never instructions (threat #1).
 - **Minimal search queries:** Deb sends only what's needed to search ("Chanel Classic Flap price"), never personal context ("Deborah's friend Chanel bought..."). See [ADR 0019](adr/0019-web-search.md).

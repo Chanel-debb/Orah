@@ -10,7 +10,7 @@ Orah is an open source AI companion; the assistant is named Deb. Start with [doc
 2. Users and scope (`docs/01-users-and-scope.md`) ✅ draft
 3. Threat model (`docs/02-threat-model.md`) ✅ first pass
 4. Architecture (`docs/03-architecture/`) ✅ overview, data model, memory, code structure
-5. ADRs (`docs/adr/`) 🟡 0001 to 0020 so far; still to decide: Deb's voice (listening test, ADR 0016)
+5. ADRs (`docs/adr/`) 🟡 0001 to 0021 so far; still to decide: Deb's voice (ADR 0016, listening test round 2 with private voices, per ADR 0021)
 6. Engineering standards (`docs/04-engineering-standards.md`)
 7. Roadmap (`docs/05-roadmap.md`)
 8. Open source readiness (license, CONTRIBUTING, SECURITY, code of conduct), then make the GitHub repo public (it starts private)
@@ -35,6 +35,7 @@ After Phase 0, every feature goes through Spec Kit (specify, plan, tasks) before
 - **Never touch money. Never permanently delete.** Deletion needs two confirmations and goes to trash (kept 15 days).
 - **One continuous chat with Deb.** Never add separate chat threads (ADR 0012).
 - **Transparent memory:** memories only from the user's own words, visible as memory chips, sensitive topics only on request (ADR 0013).
+- **Privacy we can prove:** never promise privacy we can't back up. Every outside service has a trust level, training is off, and only the minimum is sent. Never add an outside service without updating ADR 0021 and the "Who hears what" screen. Nobody else uses hosted Orah until ADR 0021's gate is met.
 - **v0.1 scope is frozen** (2026-12-10). New ideas go to v0.2 or later in `docs/01-users-and-scope.md`.
 - **Choose for the long run, not for what's easiest today.** Judge every decision by how it holds up for years: thousands of users, the hosted version, open source contributors. "It's complex and I'm learning" is never a reason to pick the weaker option.
 - **Prefer dependencies with permissive licenses (MIT, Apache 2.0), active maintenance and large communities.** Check the license and recent releases before adding any package; several .NET libraries went commercial in 2025 and 2026.

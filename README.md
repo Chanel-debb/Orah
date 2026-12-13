@@ -28,6 +28,7 @@ See the full release plan in [docs/01-users-and-scope.md](docs/01-users-and-scop
 | Data and memory | PostgreSQL + pgvector | [ADR 0005](docs/adr/0005-data-postgres-pgvector.md) |
 | Hosting | AWS, in stages (self-hosters: anywhere that runs containers) | [ADR 0006](docs/adr/0006-hosting-aws.md), [ADR 0020](docs/adr/0020-deployment-stages-and-running-costs.md) |
 | Architecture | Ports and adapters, modular monolith | [ADR 0007](docs/adr/0007-ports-and-adapters.md) |
+| Privacy | Claude on Amazon Bedrock with zero retention, hearing on the phone, optional Private mode | [ADR 0021](docs/adr/0021-privacy-architecture.md) |
 
 ## Docs
 
@@ -41,6 +42,7 @@ See the full release plan in [docs/01-users-and-scope.md](docs/01-users-and-scop
 | [03. Memory](docs/03-architecture/memory.md) | What Deb remembers, how she decides, memory chips, and sensitive topics |
 | [03. Code structure](docs/03-architecture/code-structure.md) | How the repo, the .NET projects and the tests are laid out |
 | [Architecture decisions](docs/adr/) | Every big decision and the reasoning behind it |
+| [Research](docs/research/) | The deep-dives behind big decisions, like keeping conversations private |
 
 ## How Orah is built
 
