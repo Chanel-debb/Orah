@@ -43,6 +43,7 @@ See the full release plan in [docs/01-users-and-scope.md](docs/01-users-and-scop
 | [03. Memory](docs/03-architecture/memory.md) | What Deb remembers, how she decides, memory chips, and sensitive topics |
 | [03. Code structure](docs/03-architecture/code-structure.md) | How the repo, the .NET projects and the tests are laid out |
 | [04. Engineering standards](docs/04-engineering-standards.md) | Git workflow, code review, testing, CI, security and privacy in code |
+| [05. Roadmap](docs/05-roadmap.md) | Milestones in order (not dates), what each one shows, and where Orah goes after v0.1 |
 | [Architecture decisions](docs/adr/) | Every big decision and the reasoning behind it |
 | [Research](docs/research/) | The deep-dives behind big decisions, like keeping conversations private |
 

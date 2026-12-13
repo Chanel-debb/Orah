@@ -1,6 +1,6 @@
 # 01. Users and Scope
 
-> Status: Draft v0.1 · Last updated: 2026-12-10 · Owner: Deborah
+> Status: Draft v0.1 · Last updated: 2026-12-12 · Owner: Deborah
 
 ## Who runs Orah
 
@@ -29,6 +29,8 @@ Not technical. Downloads Orah from the App Store or Play Store, signs up, and De
 **iPhone, iPad, Android and web from day one.** No one gets left out. (Lesson learned from Bonjourney, which is iPhone only.) Mac and Windows apps come later.
 
 ## Release plan
+
+Order and rough timing are in the [roadmap](05-roadmap.md).
 
 ### v0.1: "Deb in your pocket" (🔒 frozen 2026-12-10: new ideas go to v0.2 or later)
 - The Orah app on iPhone, Android and web, with sign-in
@@ -83,8 +85,8 @@ Spotify, check-ins, personality modes, learning hype preferences on her own, ema
 
 ## Open questions
 
-- Which voice service for Deb's voice (speech to text and text to speech)? To decide in an ADR.
-- Which AI model provider(s) to support first? To decide in an ADR.
+- ~~Which voice service for Deb's voice?~~ Decided: [ADR 0016](adr/0016-voice-services.md) and [ADR 0021](adr/0021-privacy-architecture.md).
+- ~~Which AI model provider(s) to support first?~~ Decided: [ADR 0015](adr/0015-ai-models.md) and [ADR 0021](adr/0021-privacy-architecture.md).
 - Onboarding: Deb "interviews" you on first launch to learn about you. What does she ask?
 - **Deb personality guide** (to write): her energy, how she reacts and asks follow-ups, what she'd never say. Includes:
   - *Deb hypes the habit, never the body.* No comments on weight or what you eat.
