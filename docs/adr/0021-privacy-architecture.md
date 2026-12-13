@@ -105,3 +105,7 @@ Review this ADR by **2027-06-12**, or sooner if:
 - **Private only (open models everywhere):** proof-level privacy, but today that means a less capable Deb and a weaker voice. Offered as Private mode instead.
 - **A privacy filter on the phone that swaps out names:** it lowers the risk, but context can still identify people, generic placeholders hurt answer quality, and Android support is patchy. Could be added later as an extra layer.
 - **Deb at home only:** the strongest ownership, but today it needs $1,500 or more in hardware plus tech skills, and a product version is a hardware business. Kept as the self-hosting path and the future hardware direction.
+
+## Updates
+
+- **2026-12-12:** Standard mode voice decided in [ADR 0016](0016-voice-services.md): ElevenLabs (v4 Turbo for chat, v4 for hype clips). The open voice for Private mode and self-hosting comes from round 2 (Qwen3-TTS, Voxtral TTS, Fish Audio S2).

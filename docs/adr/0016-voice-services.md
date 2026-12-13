@@ -1,6 +1,6 @@
 # ADR 0016: Voice services (hearing you and Deb's voice)
 
-- **Status:** Proposed. Hearing moved to [ADR 0021](0021-privacy-architecture.md). Deb's voice: ElevenLabs v4 Turbo leads after round 1 of the listening test; the final choice waits for round 2 (private voices), per ADR 0021.
+- **Status:** Accepted for standard mode: Deb's voice is ElevenLabs (v4 Turbo for chat, v4 for hype clips). Hearing moved to [ADR 0021](0021-privacy-architecture.md). The open voice for Private mode and self-hosting is chosen later by round 2 and recorded in a follow-up ADR.
 - **Date:** 2026-12-10 (updated 2026-12-12)
 
 ## Context
@@ -58,11 +58,27 @@ Run by Deborah, winner stays on:
 | Kokoro vs Chatterbox | Same league, Kokoro slightly better. Neither impressed, and both were clearly below ElevenLabs and Cartesia. (The free Hugging Face demos hit guest limits; the $9 "Pro" upsell is for Hugging Face's demo hosting, not the models.) |
 | ElevenLabs vs Cartesia | **Both very good.** ElevenLabs won the gossip line ("perfection") and the tired line. Cartesia did better on the gentle line, where ElevenLabs' `[softly]` came out too soft. Both were fine on hype, ElevenLabs a little much. |
 
-**Leading candidate: ElevenLabs Eleven v4 Turbo.** It reads the same audio tags as Eleven v4, ElevenLabs reports about 150 ms to first speech, and it costs $0.04 per 1,000 characters. Its tags let one voice change tone without switching models. Next time, try `[warmly]` or `[gently]` instead of `[softly]`.
+### Decision for standard mode: ElevenLabs
 
-### Round 2 (per ADR 0021)
+- **Chat replies: Eleven v4 Turbo.** It reads the same audio tags as Eleven v4, ElevenLabs reports about 150 ms to first speech, and it costs $0.04 per 1,000 characters.
+- **Hype clips: Eleven v4**, the more expressive model, since clips are made ahead of time and nobody waits on them.
+- **Deb's voice is designed with ElevenLabs Voice Design** from a written description, never cloned from a real person.
+- Audio tags set the tone (see below). For gentle lines, try `[warmly]` or `[gently]` instead of `[softly]`.
+- **Training off** in ElevenLabs' data settings from day one.
+- **Before anyone else uses hosted Orah:** a paid plan for the commercial license, and zero retention in place ([ADR 0021](0021-privacy-architecture.md)'s gate).
 
-Because ElevenLabs would be the last outside company seeing conversation content in standard mode, round 2 tests private voices against ElevenLabs v4 Turbo: Qwen3-TTS and Voxtral TTS (both available through private inference), and Fish Speech S2 (license to check). **If a private voice is close, it wins**, as before.
+### Round 2: the open voice for Private mode and self-hosting
+
+Private mode can't use ElevenLabs, and self-hosters should get a free, open voice by default so Orah works out of the box. Round 2 picks that voice. There's no rush: it's needed when Private mode is built. Same four lines, winner stays on, then the winner against ElevenLabs v4 Turbo.
+
+| Candidate | License | What it means for Orah | Where to try it |
+|-----------|---------|------------------------|-----------------|
+| **Qwen3-TTS** (0.6B and 1.7B, with Voice Design) | Apache 2.0 | Free to self-host and use commercially. Probably needs a GPU for real time, or private inference. | huggingface.co/spaces/Qwen/Qwen3-TTS (free account, daily GPU limit) or the ModelScope demo |
+| **Voxtral TTS** (Mistral) | Weights under CC BY-NC (non-commercial) | Can't be self-hosted in hosted Orah. Usable only through a provider: private inference, or Mistral's API (which would be another outside company). | The "Try in playground" button on Mistral's Voxtral TTS docs page |
+| **Fish Audio S2** | Fish Audio Research License | Free for research and non-commercial use. Commercial use needs a paid license from Fish Audio. | fish.audio/s2 (no sign-up) |
+| **Kokoro** (round 1 baseline) | Apache 2.0 | Free, small, runs on a plain CPU. Didn't impress in round 1. | huggingface.co/spaces/hexgrad/Kokoro-TTS |
+
+**If an open voice comes close to ElevenLabs, it can replace ElevenLabs in standard mode too**, through [ADR 0021](0021-privacy-architecture.md)'s review.
 
 ### Tone has to match the moment
 
@@ -80,6 +96,7 @@ Found during round 1: different models handled different moods better, and a voi
 
 - Good: voice cost for personal use is small (about $12 to $25 a month for ElevenLabs), so quality and privacy can lead the choice.
 - Good: both jobs are adapters, so switching providers later is one project.
+- Cost: self-hosters don't get Deb's designed voice, because it lives in Deborah's ElevenLabs account. They use the open default voice, or connect their own ElevenLabs account.
 - Cost: chat voice needs **streaming** TTS to hit the 3-second target. Hype clips don't, because they're made ahead of time, so they can use the more expressive non-Turbo model.
 - Follow-up: Deb's voice must be **designed, not cloned from a real person** without consent. ElevenLabs Voice Design builds a voice from a written description.
 - Follow-up: the voice prototype ([ADR 0011](0011-deb-voice-in-notifications.md), [ADR 0015](0015-ai-models.md)) measures real end-to-end latency with the chosen voice.
