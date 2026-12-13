@@ -13,7 +13,7 @@ Orah is an open source AI companion; the assistant is named Deb. Start with [doc
 5. ADRs (`docs/adr/`) ✅ 0001 to 0023. Follow-up, no rush: voice round 2 for Private mode and self-hosting (Qwen3-TTS, Voxtral TTS, Fish Audio S2, ADR 0016)
 6. Engineering standards (`docs/04-engineering-standards.md`) ✅
 7. Roadmap (`docs/05-roadmap.md`) ✅
-8. Open source readiness (license, CONTRIBUTING, SECURITY, code of conduct) ✅ files ready (ADR 0023). Left: the reporting email in CODE_OF_CONDUCT.md, moving the GitHub templates into `.github`, then make the repo public and switch on its protections
+8. Open source readiness (license, CONTRIBUTING, SECURITY, code of conduct) ✅ files ready (ADR 0023), templates in `.github`, commit emails private, conduct email orahopensource@gmail.com. Left: make the repo public and switch on its protections
 
 After Phase 0, every feature goes through Spec Kit (specify, plan, tasks) before code.
 
