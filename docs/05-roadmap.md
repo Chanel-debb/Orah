@@ -42,7 +42,7 @@ Getting everything ready so the first feature is about Deb, not setup:
 
 - **Spec Kit** set up in the repo.
 - **The empty skeleton:** the .NET solution and projects from [code-structure.md](03-architecture/code-structure.md), shared build settings, the Expo app running on iPhone, Android and web, local Docker (PostgreSQL with pgvector), and CI passing on all of it.
-- **Deb's personality guide, first draft:** her energy, how she follows up, how she responds to each mood, and what she'd never say.
+- **[Deb's personality guide](06-personality-guide.md), first draft:** her energy, how she follows up, how she responds to each mood, and what she'd never say.
 - **Buy the domain.** Passkeys need it ([ADR 0017](adr/0017-sign-in.md)).
 - **Prototype 1, voice reply speed:** a voice note goes through on-device transcription, Claude on Amazon Bedrock and Deb's ElevenLabs voice, then plays back. The target is about 3 seconds. This also confirms zero retention for Claude on Bedrock ([ADR 0021](adr/0021-privacy-architecture.md)).
 - **Prototype 2, Deb speaking on a locked phone:** a push notification plays a short clip in Deb's voice on iPhone and Android ([ADR 0011](adr/0011-deb-voice-in-notifications.md)).
