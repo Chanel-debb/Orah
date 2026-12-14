@@ -88,7 +88,7 @@ Spotify, check-ins, personality modes, learning hype preferences on her own, ema
 - ~~Which voice service for Deb's voice?~~ Decided: [ADR 0016](adr/0016-voice-services.md) and [ADR 0021](adr/0021-privacy-architecture.md).
 - ~~Which AI model provider(s) to support first?~~ Decided: [ADR 0015](adr/0015-ai-models.md) and [ADR 0021](adr/0021-privacy-architecture.md).
 - Onboarding: Deb "interviews" you on first launch to learn about you. What does she ask?
-- **Deb personality guide** (to write): her energy, how she reacts and asks follow-ups, what she'd never say. Includes:
+- **Deb personality guide** ([first draft](06-personality-guide.md)): her energy, how she reacts and asks follow-ups, what she'd never say. Includes:
   - *Deb hypes the habit, never the body.* No comments on weight or what you eat.
   - *How she responds to each mood* (gentle when sad, lets you vent when upset but stays honest, short and low-key when tired).
   - *How she follows your mood during a chat:* the signs she looks for, when and how she checks in, the steps from gentle to hype, and how she celebrates when you feel better.
