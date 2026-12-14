@@ -83,9 +83,29 @@ Built in the order from [01-users-and-scope.md](01-users-and-scope.md), so Deb c
 |---------|-------------|
 | **v0.2 "Deb gets your vibe"** | Spotify, safety check-ins, Hype, Chill and Focus modes, starred messages, Deb learning from your reactions, "How was your day?" with mood buttons on the lock screen, the opt-in mood journal |
 | **v0.3 "Deb has your back"** | Reading email, live two-way voice with "Call Deb" and "Deb is calling," voice ID. Live voice is the hardest piece. |
-| **Toward the hosted version** | Private mode and voice test round 2 ([ADR 0016](adr/0016-voice-services.md)), zero retention with every provider, Sign in with Apple and Google, onboarding where Deb gets to know you, stage 2 hosting, privacy policy and terms, App Store and Play Store listings |
-| **Hosted beta** | A small invite list, **only once [ADR 0021](adr/0021-privacy-architecture.md)'s gate is met** |
+| **Toward the hosted version** | Private mode and voice test round 2 ([ADR 0016](adr/0016-voice-services.md)), zero retention with every provider, Sign in with Apple and Google, onboarding where Deb gets to know you, stage 2 hosting, App Store and Play Store listings, and the **Privacy Policy and Terms of Use** (see below) |
+| **Hosted beta** | A small invite list, **only once [ADR 0021](adr/0021-privacy-architecture.md)'s gate is met and the Privacy Policy and Terms of Use are published** |
 | **Later** | Mac and Windows apps, the "Hey Deb" wake word, Apple Watch and Wear OS, plugins, extra channels such as WhatsApp, and one day Deb at home on her own device |
+
+### How Deb gets better at reading your mood
+
+Deb starts careful and earns more freedom as she proves she reads you right:
+
+1. **v0.1, check-ins first.** Deb follows your words and asks before changing your mood or going to hype.
+2. **Hosted beta, measure it.** A quick "that felt off" button, and, if you opt in, a count of how check-ins get answered (yes or no only, never what was said).
+3. **Shifting without asking.** Once Deb's read is right most of the time (for example, 9 check-ins in 10 answered "yes"), she can lift her tone, tell a little joke or hype you without asking first. She still drops back to gentle fast. This needs a constitution amendment.
+4. **Later, your voice tone.** With live voice (v0.3 or later), Deb could also hear how you sound. The plan is on your phone only, opt-in, never sent to an outside service.
+
+**Each Deb grows with its person.** Your Deb learns your patterns in your own account, where you can see and undo them, so one person's Deb can end up gentler or funnier than another's. Nothing is trained on everyone's conversations. Learning shapes her style, never her values or the hard limits ([ADR 0013](adr/0013-transparent-memory.md), [ADR 0021](adr/0021-privacy-architecture.md)). The details get decided with "Deb learning from your reactions" in v0.2.
+
+### Privacy Policy and Terms of Use
+
+Written before the hosted beta, because they describe the hosted version. Apple and Google require a privacy policy for store listings, and Canada's privacy law (PIPEDA) expects one.
+
+- **Privacy Policy:** what Deb collects and why, who hears what, how long things are kept (including the 15-day trash), and how you see, export or delete your data. It must match [ADR 0021](adr/0021-privacy-architecture.md) and the "Who hears what" screen exactly.
+- **Terms of Use:** the rules for using hosted Orah, including that Deb is not an emergency service.
+- **Format:** a standard policy structure (purpose, scope, definitions, policy statements, roles, procedures, review date), in plain English.
+- **Lawyer review** before publishing, together with the [CLA](../CLA.md) review.
 
 ## Risks
 
