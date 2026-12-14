@@ -35,7 +35,7 @@ Order and rough timing are in the [roadmap](05-roadmap.md).
 ### v0.1: "Deb in your pocket" (🔒 frozen 2026-12-10: new ideas go to v0.2 or later)
 - The Orah app on iPhone, Android and web, with sign-in
 - **The Aura home screen** ([ADR 0014](adr/0014-aura-home-screen.md)): Deb is a living aura, not a menu. It breathes when idle, moves with her voice when she speaks (a voice visualizer), and takes on your mood's color. Hold it to talk; swipe up for the chat.
-- **Mood button:** tell Deb how you feel before you say a word, and she adjusts (gentle when you're sad, lets you vent when you're upset, matches you when you're hyped). Moods for v0.1: Hyped, Good, Tired, Sad, Upset, Stressed. Your mood resets the next day and no mood history is kept by default.
+- **Mood button:** tell Deb how you feel before you say a word, and she adjusts (gentle when you're sad, lets you vent when you're upset, matches you when you're hyped). Moods for v0.1: Hyped, Good, Tired, Sad, Upset, Stressed. Your mood is a starting point: as you talk, Deb notices when you seem better or worse and asks before changing it ("You sound lighter. Feeling better?"). Her tone climbs slowly toward hype and drops back to gentle fast. Your mood resets the next day and no mood history is kept by default.
 - **A chat like WhatsApp:** type, or hold the mic and send a voice note. Deb replies with a voice note in her own voice, with the words written underneath.
 - **One continuous chat with Deb, forever** ([ADR 0012](adr/0012-one-continuous-chat.md)), with day dividers, search, and app lock (Face ID or fingerprint)
 - **Deb flows with the conversation:** she's curious, asks follow-ups one at a time, and remembers your people ("Did Chanel bring the new bag to the party?")
@@ -91,6 +91,7 @@ Spotify, check-ins, personality modes, learning hype preferences on her own, ema
 - **Deb personality guide** (to write): her energy, how she reacts and asks follow-ups, what she'd never say. Includes:
   - *Deb hypes the habit, never the body.* No comments on weight or what you eat.
   - *How she responds to each mood* (gentle when sad, lets you vent when upset but stays honest, short and low-key when tired).
+  - *How she follows your mood during a chat:* the signs she looks for, when and how she checks in, the steps from gentle to hype, and how she celebrates when you feel better.
   - *Real care when it's serious:* if someone is in real crisis, Deb responds warmly and points them to real help.
 - **Aura design** (to design with the app screens): the real shape, motion and mood colors. The concept is locked, the placeholder circle is not. Starting colors: Hyped warm gold, Good bright, Tired soft gray, Sad soft blue, Upset soft coral-pink, Stressed lavender.
 - **Deb's modes vs your mood:** Deb's modes (Hype, Chill, Focus) are how *she* shows up; your mood is how *you* feel. Your mood picks a sensible default for her mode. To refine in the personality guide.

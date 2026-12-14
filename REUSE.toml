@@ -11,7 +11,7 @@ SPDX-License-Identifier = "AGPL-3.0-only"
 
 # Documentation.
 [[annotations]]
-path = ["docs/**", "*.md"]
+path = ["docs/**", "specs/**", "*.md"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 The Orah Authors"
 SPDX-License-Identifier = "CC-BY-4.0"
@@ -22,3 +22,17 @@ path = "CODE_OF_CONDUCT.md"
 precedence = "override"
 SPDX-FileCopyrightText = ["2026 The Orah Authors", "Organization for Ethical Source"]
 SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Spec Kit's files (github/spec-kit, MIT).
+[[annotations]]
+path = [".specify/**", ".claude/skills/speckit-*/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "GitHub, Inc."
+SPDX-License-Identifier = "MIT"
+
+# Orah's constitution is ours, written in Spec Kit's format.
+[[annotations]]
+path = ".specify/memory/constitution.md"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 The Orah Authors"
+SPDX-License-Identifier = "CC-BY-4.0"

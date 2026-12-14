@@ -15,7 +15,7 @@ Orah is an open source AI companion; the assistant is named Deb. Start with [doc
 7. Roadmap (`docs/05-roadmap.md`) ✅
 8. Open source readiness (license, CONTRIBUTING, SECURITY, code of conduct) ✅ ADR 0023. Repo public since 2026-12-13, protections on. Conduct reports go to orahopensource@gmail.com
 
-After Phase 0, every feature goes through Spec Kit (specify, plan, tasks) before code.
+After Phase 0, every feature goes through Spec Kit (specify, plan, tasks) before code. Every plan is checked against the constitution, `.specify/memory/constitution.md`.
 
 ## How we work together
 
