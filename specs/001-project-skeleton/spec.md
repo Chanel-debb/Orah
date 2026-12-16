@@ -17,6 +17,7 @@
 - Q: How do contributors run the app on iPhone? → A: Development builds made on the contributor's own computer. iPhone needs a Mac with Xcode. Expo's sandbox app and its cloud build service aren't used.
 - Q: Which projects get created now? → A: Only the projects that hold something now. Each adapter project, and Evals, is created when the first feature needs it. The code PR adds a line saying so to code-structure.md.
 - Q: Does CI build the real iPhone and Android apps? → A: Yes, on `main` and on PRs that touch the app's native setup. That check must never leave a PR waiting: either it isn't a required check, or it reports "skipped" when it doesn't run.
+- Q: How do we make sure setup works on every operating system, not just one Mac? → A: Two layers. Automatic: every PR's backend checks run on Linux, Windows and macOS, and the app checks on Linux and Windows (checks that need containers run on Linux only). By hand: Deborah tests the setup guide on macOS (a fresh user account) and Linux (a fresh virtual machine) before the milestone closes, and a Windows test by a real person is requested in a "help wanted" issue that doesn't block the milestone. Text files use the same line endings on every system.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -64,13 +65,13 @@ A contributor opens a pull request. Without anyone doing anything, the PR gets c
 
 **Why this priority**: These checks guard the rules in the constitution (ports and adapters, licenses, no secrets) for every contributor, from the first line of code. They can only be proven once there is code from Stories 1 and 2 to check, which is why this comes third, but the milestone isn't done until they are green.
 
-**Independent Test**: Open 10 test PRs, each breaking exactly one rule: a bad title, a missing license, a badly formatted file, a compiler warning, a failing test, the core referencing an adapter, a fake secret, out-of-date API types, a dependency with a non-permissive license, and a change to the app's native setup that breaks its build. Each one is blocked by the matching check with a message that says what to fix. A clean PR passes every check.
+**Independent Test**: Open 10 test PRs, each breaking exactly one rule: a bad title, a wrong license header, a badly formatted file, a compiler warning, a failing test, the core referencing an adapter, a fake secret, out-of-date API types, a dependency with a non-permissive license, and a change to the app's native setup that breaks its build. Each one is blocked by the matching check with a message that says what to fix. A clean PR passes every check.
 
 **Acceptance Scenarios**:
 
 1. **Given** a PR titled "updated stuff", **When** checks run, **Then** the title check fails and explains the expected format (for example `feat(api): add health check`).
 2. **Given** a PR that makes the core project depend on the infrastructure project or any adapter, **When** checks run, **Then** the architecture check fails and names the broken rule.
-3. **Given** a PR that adds a file with no license information (in the file or in the repo's license map), **When** checks run, **Then** the license check fails and names the file.
+3. **Given** a PR that adds a file whose license information is missing or wrong (for example a header naming a license the repo doesn't have, such as pasted GPL code; the repo's license map already covers files with no header), **When** checks run, **Then** the license check fails and names the file.
 4. **Given** a PR with code that isn't formatted to the project's style, or that has a compiler warning, **When** checks run, **Then** the build or style check fails.
 5. **Given** a PR that changes the backend's API without regenerating the app's API types, **When** checks run, **Then** the "API types up to date" check fails.
 6. **Given** a PR that contains something that looks like a secret, **When** checks run, **Then** the secret scan fails.
@@ -121,6 +122,7 @@ The repo watches for security problems and outdated dependencies on its own, and
 - **FR-001a**: The code PR MUST add a line to [code-structure.md](../../docs/03-architecture/code-structure.md) saying that each project is created when the first feature needs it, so the doc and the repo don't seem to disagree.
 - **FR-002**: The core project MUST NOT depend on the infrastructure project, any adapter project or any host. An automated architecture test MUST enforce this, and MUST also cover projects added later (for example any future adapter project), without anyone having to remember to update the test.
 - **FR-003**: Shared build settings MUST be set once for all backend projects: compiler warnings fail the build, nullable checks are on, the recommended code analyzers are on, and every package version is set in one central place.
+- **FR-003a**: Text files MUST be stored with the same line endings on every operating system, so builds and formatting checks give the same result on Windows, macOS and Linux.
 - **FR-004**: The API and the worker MUST be two separate programs built from the same codebase ([ADR 0009](../../docs/adr/0009-api-and-worker-hosts.md)). Neither holds any Deb feature yet.
 
 **Backend and database**
@@ -156,6 +158,7 @@ The repo watches for security problems and outdated dependencies on its own, and
   - code scanning for the backend and app code, and dependency review that flags non-permissive licenses,
   - the existing CLA check.
 - **FR-020a**: CI MUST build the real iPhone and Android apps on `main` and on every PR that touches the app's native setup. This check MUST never leave a PR waiting: either it isn't a required check, or it reports "skipped" on PRs where it doesn't run.
+- **FR-020b**: The backend checks MUST run on Linux, Windows and macOS, and the app checks on Linux and Windows. Checks that need containers (integration tests, the Compose smoke test) run on Linux only, because GitHub's Windows and macOS machines can't run Linux containers.
 - **FR-021**: Every check MUST work on PRs from forks without any repository secret.
 - **FR-022**: Every check MUST say what failed and, where possible, how to fix it.
 - **FR-023**: A PR MUST never be left waiting on a required check that never runs, whether it changes only docs or skips the native build.
@@ -187,7 +190,7 @@ The repo watches for security problems and outdated dependencies on its own, and
 ### Measurable Outcomes
 
 - **SC-001**: A contributor who has never seen the repo, with the listed prerequisites already installed, goes from a fresh clone to the backend healthy and the app showing "connected" on web and Android in under 30 minutes, following only the setup guide and without asking anyone.
-- **SC-002**: The setup guide is tested on a fresh machine (or a fresh user account) on at least two of macOS, Windows and Linux before the milestone closes, and every problem found is fixed in the guide.
+- **SC-002**: Before the milestone closes, the setup guide is tested by hand on macOS (a fresh user account) and Linux (a fresh virtual machine), and every problem found is fixed in the guide. A Windows test by a real person is requested in a "help wanted" issue. It doesn't block closing the milestone, and anything it finds is fixed when found.
 - **SC-003**: The placeholder screen shows "connected" on all three platforms: web, Android and iPhone.
 - **SC-004**: Each of the 10 rule-breaking test PRs in Story 3 is caught by the matching check, 10 out of 10, and a clean PR passes every check.
 - **SC-005**: All checks on a typical PR finish in under 15 minutes.
