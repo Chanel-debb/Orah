@@ -2,7 +2,7 @@
 
 How code gets written, tested, reviewed and shipped in Orah. These rules apply from the first line of code. If a rule gets in the way, change it here in a PR instead of quietly ignoring it.
 
-Last updated: 2026-12-12
+Last updated: 2026-12-15
 
 ## 1. Git workflow
 
@@ -104,6 +104,7 @@ Every PR gets reviewed before it merges. Deborah writes the core logic; Claude r
 - Third-party actions are pinned to a commit SHA, not a tag, so a hijacked tag can't run code in our pipeline.
 - Each workflow gets the least permissions it needs (`permissions:` set explicitly).
 - No secrets in workflow files. Secrets live in GitHub's encrypted secrets.
+- **`pull_request_target` only for the CLA bot.** GitHub blocks this trigger on public repos by default, because it gives a workflow write access on pull requests from strangers. Orah allows it only for `.github/workflows/cla.yml`, through an Actions policy in the repo settings (Settings, then Actions, then Policies), because the CLA bot never checks out or runs pull request code. Every other workflow uses `pull_request`.
 
 ## 7. Security habits
 
