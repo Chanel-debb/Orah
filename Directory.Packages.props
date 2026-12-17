@@ -1,0 +1,15 @@
+<Project>
+  <!--
+    Central package versions (docs/04-engineering-standards.md, section 11).
+    Projects list a PackageReference without a version, and the version comes from here,
+    so every project uses the same one. Versions and licenses are checked in
+    specs/001-project-skeleton/research.md, section 1.2.
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup Label="Tests">
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="TngTech.ArchUnitNET.xUnitV3" Version="0.13.5" />
+  </ItemGroup>
+</Project>

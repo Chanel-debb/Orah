@@ -1,0 +1,107 @@
+# Formatting and naming rules for every editor and for `dotnet format`
+# (docs/04-engineering-standards.md, section 11). Rules set to "warning" fail the build,
+# because Directory.Build.props treats warnings as errors and enforces code style in the build.
+root = true
+
+# All files
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# Markdown uses two trailing spaces for a line break, so keep them.
+[*.md]
+trim_trailing_whitespace = false
+
+# Smaller indents for data and config files
+[*.{json,yml,yaml,xml,props,targets,csproj,slnx,toml}]
+indent_size = 2
+
+# JavaScript and TypeScript (Prettier decides the rest for the app)
+[*.{js,jsx,ts,tsx,mjs,cjs}]
+indent_size = 2
+
+# C#
+[*.cs]
+
+# Using directives: System first, no blank lines between groups
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+
+# One namespace per file, declared without braces (the .NET 10 template default)
+csharp_style_namespace_declarations = file_scoped:warning
+
+# Report naming problems (IDE1006) during the build, not only in the editor
+dotnet_diagnostic.IDE1006.severity = warning
+
+# Naming rules (standards section 11, "Naming"). When two rules match a symbol, the
+# compiler picks the more specific one (narrower accessibility first, then required
+# modifiers), not the one written first.
+
+# Interfaces: I + PascalCase, for example IVoicePort
+dotnet_naming_rule.interfaces_start_with_i.symbols = interfaces
+dotnet_naming_rule.interfaces_start_with_i.style = i_prefix_pascal_case
+dotnet_naming_rule.interfaces_start_with_i.severity = warning
+
+# Async methods end in Async, for example ScheduleAsync
+dotnet_naming_rule.async_methods_end_in_async.symbols = async_methods
+dotnet_naming_rule.async_methods_end_in_async.style = pascal_case_async_suffix
+dotnet_naming_rule.async_methods_end_in_async.severity = warning
+
+# Private constants: PascalCase, like other constants, for example DefaultTimeout
+dotnet_naming_rule.private_constants_are_pascal_case.symbols = private_constants
+dotnet_naming_rule.private_constants_are_pascal_case.style = pascal_case
+dotnet_naming_rule.private_constants_are_pascal_case.severity = warning
+
+# Private fields: _camelCase, for example _timeProvider
+dotnet_naming_rule.private_fields_are_underscore_camel_case.symbols = private_fields
+dotnet_naming_rule.private_fields_are_underscore_camel_case.style = underscore_camel_case
+dotnet_naming_rule.private_fields_are_underscore_camel_case.severity = warning
+
+# Types, methods and properties: PascalCase, for example HypeScheduler
+dotnet_naming_rule.types_and_members_are_pascal_case.symbols = types_and_members
+dotnet_naming_rule.types_and_members_are_pascal_case.style = pascal_case
+dotnet_naming_rule.types_and_members_are_pascal_case.severity = warning
+
+# Locals and parameters: camelCase, for example nextHype
+dotnet_naming_rule.locals_and_parameters_are_camel_case.symbols = locals_and_parameters
+dotnet_naming_rule.locals_and_parameters_are_camel_case.style = camel_case
+dotnet_naming_rule.locals_and_parameters_are_camel_case.severity = warning
+
+# Which symbols each rule applies to
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_symbols.interfaces.applicable_accessibilities = *
+
+dotnet_naming_symbols.async_methods.applicable_kinds = method, local_function
+dotnet_naming_symbols.async_methods.applicable_accessibilities = *
+dotnet_naming_symbols.async_methods.required_modifiers = async
+
+dotnet_naming_symbols.private_constants.applicable_kinds = field
+dotnet_naming_symbols.private_constants.applicable_accessibilities = private
+dotnet_naming_symbols.private_constants.required_modifiers = const
+
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+
+dotnet_naming_symbols.types_and_members.applicable_kinds = namespace, class, struct, enum, delegate, method, local_function, property, event
+dotnet_naming_symbols.types_and_members.applicable_accessibilities = *
+
+dotnet_naming_symbols.locals_and_parameters.applicable_kinds = local, parameter
+dotnet_naming_symbols.locals_and_parameters.applicable_accessibilities = *
+
+# The styles the rules use
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.camel_case.capitalization = camel_case
+
+dotnet_naming_style.i_prefix_pascal_case.required_prefix = I
+dotnet_naming_style.i_prefix_pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.pascal_case_async_suffix.required_suffix = Async
+dotnet_naming_style.pascal_case_async_suffix.capitalization = pascal_case
+
+dotnet_naming_style.underscore_camel_case.required_prefix = _
+dotnet_naming_style.underscore_camel_case.capitalization = camel_case

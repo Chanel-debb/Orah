@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Unit tests for Orah.Core. xUnit v3 test projects are small programs of their own
+    (OutputType Exe) that run on Microsoft.Testing.Platform, set in global.json.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <!-- Every test file can use [Fact], [Theory] and Assert without its own `using Xunit;`. -->
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Orah.Core\Orah.Core.csproj" />
+  </ItemGroup>
+</Project>

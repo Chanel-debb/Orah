@@ -1,0 +1,6 @@
+# Test projects only. Adds to the root .editorconfig.
+# Test method names may use underscores, so they read like sentences,
+# for example Overall_is_unhealthy_when_any_part_is_unhealthy.
+[*.cs]
+dotnet_diagnostic.IDE1006.severity = none
+dotnet_diagnostic.CA1707.severity = none

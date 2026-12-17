@@ -40,12 +40,12 @@ description: "Task list for the Orah project skeleton (spec 001)"
 
 ### PR 1, part 1: build settings
 
-- [ ] T005 Create global.json pinning SDK 10.0.405 with `rollForward: latestPatch` and `"test": { "runner": "Microsoft.Testing.Platform" }` (research.md R1, R8)
-- [ ] T006 [P] Create Directory.Build.props: target `net10.0`, `Nullable` enable, `ImplicitUsings` enable, `TreatWarningsAsErrors` true, `AnalysisLevel` latest-recommended, `EnforceCodeStyleInBuild` true (standards §11)
-- [ ] T007 [P] Create Directory.Packages.props with `ManagePackageVersionsCentrally` true and `PackageVersion` entries only for the packages PR 1 uses (xunit.v3 4.0.4, TngTech.ArchUnitNET.xUnitV3 0.13.5). Later PRs add their own entries.
-- [ ] T008 [P] Create .editorconfig with the C# naming rules from standards §11 (PascalCase types and methods, `_camelCase` private fields, `I` prefix for interfaces, `Async` suffix), set as warnings so the build enforces them Also create .gitattributes with `* text=auto eol=lf`, so text files have the same line endings on every operating system (FR-003a, research.md R22).
-- [ ] T009 [P] Create .config/dotnet-tools.json with dotnet-ef 10.0.16
-- [ ] T010 Create Orah.slnx with `src` and `tests` solution folders (research.md R15)
+- [X] T005 Create global.json pinning SDK 10.0.405 with `rollForward: latestPatch` and `"test": { "runner": "Microsoft.Testing.Platform" }` (research.md R1, R8)
+- [X] T006 [P] Create Directory.Build.props: target `net10.0`, `Nullable` enable, `ImplicitUsings` enable, `TreatWarningsAsErrors` true, `AnalysisLevel` latest-recommended, `EnforceCodeStyleInBuild` true (standards §11)
+- [X] T007 [P] Create Directory.Packages.props with `ManagePackageVersionsCentrally` true and `PackageVersion` entries only for the packages PR 1 uses (xunit.v3 4.0.4, TngTech.ArchUnitNET.xUnitV3 0.13.5). Later PRs add their own entries.
+- [X] T008 [P] Create .editorconfig with the C# naming rules from standards §11 (PascalCase types and methods, `_camelCase` private fields, `I` prefix for interfaces, `Async` suffix), set as warnings so the build enforces them Also create .gitattributes with `* text=auto eol=lf`, so text files have the same line endings on every operating system (FR-003a, research.md R22).
+- [X] T009 [P] Create .config/dotnet-tools.json with dotnet-ef 10.0.16
+- [X] T010 Create Orah.slnx with `src` and `tests` solution folders (research.md R15)
 
 ---
 
@@ -57,8 +57,8 @@ description: "Task list for the Orah project skeleton (spec 001)"
 
 ### PR 1, part 2: `build: add the .NET solution, Core and architecture tests`
 
-- [ ] T011 Create src/Orah.Core/Orah.Core.csproj with no `PackageReference` and no `ProjectReference`, and add it to Orah.slnx
-- [ ] T012 Create tests/Orah.Core.Tests/Orah.Core.Tests.csproj (xunit.v3, `OutputType` Exe, references Orah.Core) and add it to Orah.slnx
+- [X] T011 Create src/Orah.Core/Orah.Core.csproj with no `PackageReference` and no `ProjectReference`, and add it to Orah.slnx
+- [X] T012 Create tests/Orah.Core.Tests/Orah.Core.Tests.csproj (xunit.v3, `OutputType` Exe, references Orah.Core) and add it to Orah.slnx
 - [ ] T013 **Deborah writes** failing tests first in tests/Orah.Core.Tests/Health/SystemHealthTests.cs for the five rules under data-model.md "Core: SystemHealth" (SystemHealth.Overall, SystemHealth.Parts, HealthPart.Name, HealthPart.State). Run `dotnet test` and confirm they fail.
 - [ ] T014 **Deborah writes** src/Orah.Core/Health/HealthState.cs, src/Orah.Core/Health/HealthPartName.cs, src/Orah.Core/Health/HealthPart.cs and src/Orah.Core/Health/SystemHealth.cs implementing data-model.md HealthState, HealthPart.Name, HealthPart.State, SystemHealth.Parts and SystemHealth.Overall, until T013 passes
 - [ ] T015 Create tests/Orah.Architecture.Tests/Orah.Architecture.Tests.csproj (xunit.v3, TngTech.ArchUnitNET.xUnitV3, references every project under src/) and add it to Orah.slnx. If ArchUnitNET.xUnitV3 0.13.5 clashes with xunit.v3 4.0.4, switch to TngTech.ArchUnitNET 0.13.5 with plain `Assert` (research.md R19).
