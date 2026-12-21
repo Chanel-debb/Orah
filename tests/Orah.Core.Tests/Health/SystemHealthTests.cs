@@ -38,6 +38,6 @@ public class SystemHealthTests
             new HealthPart(HealthPartName.Api, HealthState.Healthy),
             new HealthPart(HealthPartName.Api, HealthState.Unhealthy),
         ]));
-    }  
+    }
 }
 
