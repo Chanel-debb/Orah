@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The core: Deb's logic and the ports (interfaces) the adapters implement.
+    It references no package and no other project, so it depends on nothing outside .NET itself
+    (ADR 0007). The architecture tests in tests/Orah.Architecture.Tests check this on every build.
+    Shared settings (target framework, nullable, analyzers) come from Directory.Build.props.
+  -->
+</Project>

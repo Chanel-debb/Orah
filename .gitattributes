@@ -1,0 +1,4 @@
+# Store text files with LF line endings on every operating system, so builds and
+# formatting checks give the same result on Windows, macOS and Linux (spec FR-003a).
+# Git detects binary files itself and leaves them alone.
+* text=auto eol=lf

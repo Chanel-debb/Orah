@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Architecture tests: they fail the build when a project depends on something it shouldn't
+    (ADR 0007; specs/001-project-skeleton/research.md, R19).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="TngTech.ArchUnitNET.xUnitV3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!-- Every project under src/ must be listed here. ProjectCoverageTests fails if one is missing. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Orah.Core\Orah.Core.csproj" />
+  </ItemGroup>
+</Project>
