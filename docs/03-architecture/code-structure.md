@@ -1,8 +1,8 @@
 # 03. Code Structure
 
-> Status: Draft v0.1 · Last updated: 2026-12-10 · Owner: Deborah
+> Status: Draft v0.1 · Last updated: 2026-12-20 · Owner: Deborah
 >
-> One repository for everything ([ADR 0008](../adr/0008-monorepo.md)). Nothing here exists yet; this is the plan the first spec will create.
+> One repository for everything ([ADR 0008](../adr/0008-monorepo.md)). This is the full plan. **Each project is created when the first feature needs it**, so some of the folders below don't exist yet.
 
 ## The repo
 
@@ -27,11 +27,15 @@ Orah/
 │   ├── Orah.Architecture.Tests/   # fails the build if Core depends on an adapter
 │   ├── Orah.Integration.Tests/    # real PostgreSQL in a container: migrations, row-level security, adapters
 │   └── Orah.Evals/                # tests of how Deb behaves (tone, memory rules, safety)
+├── deploy/                        # the image that runs database migrations (ADR 0024)
 ├── docs/
 ├── specs/                         # Spec Kit features
 ├── CLAUDE.md
 ├── README.md
-└── Orah.sln
+├── package.json                   # npm workspaces (apps/*) and Lefthook
+├── package-lock.json              # the only npm lockfile
+├── lefthook.yml                   # checks that run before each commit
+└── Orah.slnx                      # the .NET solution
 ```
 
 ## Why it's shaped like this
@@ -62,5 +66,6 @@ Everything points **inward** to Core. Core points at nothing.
 ## Decided later (in step 5 or the first specs)
 
 - ~~The job scheduling library for the Worker~~ Decided: Quartz.NET + Wolverine ([ADR 0018](../adr/0018-scheduling-and-background-work.md)), in adapter projects such as `Orah.Adapters.Quartz` and `Orah.Adapters.Wolverine`
-- The exact React Native libraries (navigation, audio, the Aura's canvas)
-- CI setup (in engineering standards, step 6)
+- ~~Navigation in the app~~ Decided: Expo Router ([ADR 0026](../adr/0026-navigation-expo-router.md))
+- The other React Native libraries (audio, the Aura's canvas)
+- ~~CI setup~~ Decided: GitHub Actions ([engineering standards §6](../04-engineering-standards.md#6-continuous-integration-github-actions)), in `.github/workflows/ci.yml`

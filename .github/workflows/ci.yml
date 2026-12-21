@@ -1,0 +1,132 @@
+# Checks every pull request, and every push to main.
+# The commands come from specs/001-project-skeleton/contracts/dev-commands.md, which also lists
+# the job names main's ruleset requires. Renaming a job means updating both.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  TESTINGPLATFORM_TELEMETRY_OPTOUT: 1
+
+jobs:
+  # Decides which jobs a pull request needs. The workflow itself has no path filter, because a
+  # required check that never starts would block the pull request forever. A job skipped by "if"
+  # counts as passing.
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read # to list the files a pull request changes
+    # On main, every output is true, so everything runs.
+    outputs:
+      backend: ${{ github.event_name == 'push' || steps.filter.outputs.backend }}
+      compose: ${{ github.event_name == 'push' || steps.filter.outputs.compose }}
+      app: ${{ github.event_name == 'push' || steps.filter.outputs.app }}
+      native: ${{ github.event_name == 'push' || steps.filter.outputs.native }}
+      docs: ${{ github.event_name == 'push' || steps.filter.outputs.docs }}
+    steps:
+      - name: Find what changed
+        id: filter
+        if: github.event_name == 'pull_request'
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: |
+            backend:
+              - 'src/**'
+              - 'tests/**'
+              - 'global.json'
+              - 'Directory.*.props'
+              - 'Orah.slnx'
+              - '.config/dotnet-tools.json'
+              - '.editorconfig'
+              - '.gitattributes'
+              - '.github/workflows/ci.yml'
+            compose:
+              - 'compose.yaml'
+              - 'deploy/**'
+              - '**/*Dockerfile'
+              - '**/.dockerignore'
+              - '.env.example'
+              - '.github/workflows/ci.yml'
+            app:
+              - 'apps/**'
+              - 'package.json'
+              - 'package-lock.json'
+              - '.nvmrc'
+              - '.editorconfig'
+              - '.gitattributes'
+              - '.github/workflows/ci.yml'
+            native:
+              - 'apps/mobile/app.json'
+              - 'apps/mobile/app.config.ts'
+              - 'apps/mobile/package.json'
+              - 'package-lock.json'
+              - 'apps/mobile/modules/**'
+              - 'apps/mobile/plugins/**'
+              - '.github/workflows/ci.yml'
+            docs:
+              - 'docs/**'
+              - 'specs/**'
+              - '*.md'
+
+  # One job per operating system, not a matrix. GitHub checks "if" before it expands a matrix, so
+  # a skipped matrix would never report the three names the ruleset waits for.
+  # "&" names a piece of YAML, and "*" reuses it in the next two jobs.
+  dotnet-linux:
+    name: dotnet (linux)
+    needs: changes
+    # Runs unless "changes" clearly said the backend didn't change. If "changes" itself fails,
+    # its output is empty and this still runs, so nothing merges unchecked.
+    if: &backend-changed ${{ !cancelled() && needs.changes.outputs.backend != 'false' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps: &dotnet-steps
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Restore tools
+        run: dotnet tool restore
+      - name: Build (warnings are errors)
+        run: dotnet build
+      - name: Check formatting (to fix it, run "dotnet format")
+        run: dotnet format --verify-no-changes
+      - name: All tests
+        if: runner.os == 'Linux'
+        run: dotnet test
+      # GitHub's Windows and macOS runners can't run Linux containers, so they skip the
+      # integration tests (which arrive with the database).
+      - name: Unit tests
+        if: runner.os != 'Linux'
+        run: dotnet test --project tests/Orah.Core.Tests
+      - name: Architecture tests
+        if: runner.os != 'Linux'
+        run: dotnet test --project tests/Orah.Architecture.Tests
+
+  dotnet-windows:
+    name: dotnet (windows)
+    needs: changes
+    if: *backend-changed
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps: *dotnet-steps
+
+  dotnet-macos:
+    name: dotnet (macos)
+    needs: changes
+    if: *backend-changed
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps: *dotnet-steps

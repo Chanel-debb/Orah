@@ -3,6 +3,7 @@
     <Project Path="src/Orah.Core/Orah.Core.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Orah.Architecture.Tests/Orah.Architecture.Tests.csproj" />
     <Project Path="tests/Orah.Core.Tests/Orah.Core.Tests.csproj" />
   </Folder>
 </Solution>
