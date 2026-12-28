@@ -1,0 +1,50 @@
+# Orah for local development: the database, then the migration step.
+# The commands are in docs/setup.md and specs/001-project-skeleton/contracts/dev-commands.md.
+# Values come from .env (copy .env.example first). Nothing here is for production.
+
+# A fixed project name, so the volume keeps its name whatever the repo folder is called.
+name: orah
+
+services:
+  db:
+    # The same image as the integration tests (PostgresFixture.Image, checked by ComposeImageTests).
+    image: "pgvector/pgvector:0.8.6-pg18-trixie@sha256:78bf48b801e792f99e3ac62b5036fd3876e9be48afda16c1e331af1c75ceb2ff"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Copy .env.example to .env first}
+      POSTGRES_DB: ${POSTGRES_DB:?Copy .env.example to .env first}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env first}
+    healthcheck:
+      # -h 127.0.0.1 checks over TCP. While the image sets up a new database it listens only on
+      # a local socket, so a socket check would report "ready" too early.
+      # $$ leaves the variables for the container's shell to fill in.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+      start_interval: 1s
+    volumes:
+      # PostgreSQL 18 images keep their data under /var/lib/postgresql (in a folder per major
+      # version), so the volume is mounted there, not at /var/lib/postgresql/data.
+      - db-data:/var/lib/postgresql
+    ports:
+      # Only this machine can connect, never the local network. 5433 on your machine, because
+      # 5432 is often taken by another PostgreSQL. Inside Docker the port is still 5432.
+      - "127.0.0.1:5433:5432"
+
+  migrate:
+    # Applies the migrations once, then exits (research.md R6, ADR 0024).
+    build:
+      context: .
+      dockerfile: deploy/migrate.Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+    environment:
+      # Gss Encryption Mode=Disable: Orah doesn't use Kerberos, and without this Npgsql looks for
+      # the Kerberos library, which the chiseled image doesn't have, and logs an error each time.
+      ConnectionStrings__Orah: "Host=db;Port=5432;Database=${POSTGRES_DB:?Copy .env.example to .env first};Username=${POSTGRES_USER:?Copy .env.example to .env first};Password=${POSTGRES_PASSWORD:?Copy .env.example to .env first};Gss Encryption Mode=Disable"
+
+volumes:
+  db-data:

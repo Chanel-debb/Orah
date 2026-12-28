@@ -12,7 +12,7 @@ All commands run from the repo root unless a folder is named.
 | Start database, migrations, API and Worker | `docker compose up --build --wait` | `compose-smoke` |
 | Check health | `curl http://localhost:5080/v1/health` | `compose-smoke` |
 | Stop everything | `docker compose down` | `compose-smoke` |
-| Start only the database and migrations (to run the API or Worker from an editor) | `docker compose up --wait db migrate` | `compose-smoke` |
+| Start only the database and migrations (to run the API or Worker from an editor) | `docker compose run --build --rm migrate` (starts the database too, waits until it's healthy, and exits with the migrations' result) | `compose-smoke` |
 | Run the API from the command line | `dotnet run --project src/Orah.Api` | none (covered by the integration tests) |
 | Run the Worker from the command line | `dotnet run --project src/Orah.Worker` | none |
 | Add a migration | `dotnet ef migrations add <Name> --project src/Orah.Infrastructure` (Infrastructure has a design-time factory, so no host project is needed) | none (new migrations are checked by the integration tests) |

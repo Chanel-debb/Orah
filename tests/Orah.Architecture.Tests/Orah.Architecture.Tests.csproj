@@ -20,5 +20,6 @@
   <!-- Every project under src/ must be listed here. ProjectCoverageTests fails if one is missing. -->
   <ItemGroup>
     <ProjectReference Include="..\..\src\Orah.Core\Orah.Core.csproj" />
+    <ProjectReference Include="..\..\src\Orah.Infrastructure\Orah.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

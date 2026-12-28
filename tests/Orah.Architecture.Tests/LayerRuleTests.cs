@@ -38,9 +38,6 @@ public class LayerRuleTests
         Types().That().ResideInNamespaceMatching(InfrastructureOrAdapters)
             .Should().NotDependOnAny(TypesIn(Hosts))
             .Because("both hosts must be able to use them (ADR 0009)")
-            // ArchUnitNET fails a rule that matches no types. That's right for Core, but
-            // Infrastructure and the adapters don't exist yet. Remove this line once one does.
-            .WithoutRequiringPositiveResults()
             .Check(_orah);
 
     // "true" includes types that Orah's code uses but that weren't loaded themselves.
