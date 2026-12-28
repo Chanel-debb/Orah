@@ -27,7 +27,7 @@ How to prove the skeleton works, story by story. This isn't the setup guide (tha
    **Expect:** `503`, `database` is `unhealthy`, and the API keeps running.
 5. `docker compose start db`, then call the health check again within 10 seconds.
    **Expect:** `200`, healthy, without restarting the API.
-6. Run `docker compose down`, then `docker compose up --wait db migrate`, then `dotnet run --project src/Orah.Api` (after setting the user secret from the guide).
+6. Run `docker compose down`, then `docker compose run --build --rm migrate`, then `dotnet run --project src/Orah.Api` (after setting the user secret from the guide).
    **Expect:** the same health response on the same port.
 7. `dotnet build`, `dotnet format --verify-no-changes` and `dotnet test`.
    **Expect:** no warnings, no formatting changes, all tests pass, including the integration tests against a real PostgreSQL container.

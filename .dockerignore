@@ -1,0 +1,22 @@
+# Keeps the Docker build context small, and keeps local files out of images.
+# Dockerfiles copy only what they name, but everything not listed here is sent to the builder.
+
+# Local settings and secrets (the same rules as .gitignore)
+.env
+.env.*
+!.env.example
+**/secrets.json
+**/appsettings.Development.json
+**/appsettings.Local.json
+
+# Build output, made fresh inside the image
+**/bin/
+**/obj/
+**/TestResults/
+
+# Not needed to build any image
+.git/
+**/node_modules/
+.vscode/
+.idea/
+**/.DS_Store
