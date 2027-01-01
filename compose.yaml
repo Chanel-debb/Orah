@@ -1,9 +1,14 @@
-# Orah for local development: the database, then the migration step.
+# Orah for local development: the database, the migration step, then the API and the Worker.
 # The commands are in docs/setup.md and specs/001-project-skeleton/contracts/dev-commands.md.
 # Values come from .env (copy .env.example first). Nothing here is for production.
 
 # A fixed project name, so the volume keeps its name whatever the repo folder is called.
 name: orah
+
+# How the containers reach the database, written once. "&" names it, "*" reuses it below.
+# Gss Encryption Mode=Disable: Orah doesn't use Kerberos, and without this Npgsql looks for the
+# Kerberos library, which the chiseled images don't have, and logs an error each time.
+x-connection-string: &connection-string "Host=db;Port=5432;Database=${POSTGRES_DB:?Copy .env.example to .env first};Username=${POSTGRES_USER:?Copy .env.example to .env first};Password=${POSTGRES_PASSWORD:?Copy .env.example to .env first};Gss Encryption Mode=Disable"
 
 services:
   db:
@@ -42,9 +47,33 @@ services:
         condition: service_healthy
     restart: "no"
     environment:
-      # Gss Encryption Mode=Disable: Orah doesn't use Kerberos, and without this Npgsql looks for
-      # the Kerberos library, which the chiseled image doesn't have, and logs an error each time.
-      ConnectionStrings__Orah: "Host=db;Port=5432;Database=${POSTGRES_DB:?Copy .env.example to .env first};Username=${POSTGRES_USER:?Copy .env.example to .env first};Password=${POSTGRES_PASSWORD:?Copy .env.example to .env first};Gss Encryption Mode=Disable"
+      ConnectionStrings__Orah: *connection-string
+
+  api:
+    # The API, at http://localhost:5080 (the health check is /v1/health).
+    build:
+      context: .
+      dockerfile: src/Orah.Api/Dockerfile
+    depends_on:
+      # Starts only after the migrations succeeded. It never migrates itself (ADR 0024).
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      # Only this machine can connect, never the local network.
+      - "127.0.0.1:5080:8080"
+    environment:
+      ConnectionStrings__Orah: *connection-string
+      # The Expo web dev server, the one origin browsers may call the API from (research.md R18).
+      Cors__AllowedOrigins__0: "http://localhost:8081"
+
+  worker:
+    # The Worker. In the skeleton it logs worker_started, then waits.
+    build:
+      context: .
+      dockerfile: src/Orah.Worker/Dockerfile
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
 
 volumes:
   db-data:

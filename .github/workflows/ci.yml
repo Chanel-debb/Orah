@@ -130,3 +130,45 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 15
     steps: *dotnet-steps
+
+  # Runs the setup guide's own commands, so the guide stays true (research.md R21). Same
+  # commands as docs/setup.md and contracts/dev-commands.md: changing one means changing all three.
+  compose-smoke:
+    name: compose-smoke
+    needs: changes
+    # Same rule as the dotnet jobs: runs unless "changes" clearly said neither part changed.
+    if: ${{ !cancelled() && (needs.changes.outputs.backend != 'false' || needs.changes.outputs.compose != 'false') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Copy the local settings
+        run: cp .env.example .env
+      - name: Start only the database and migrations
+        run: docker compose run --build --rm migrate
+      - name: Start everything
+        run: docker compose up --build --wait
+      - name: Check health
+        # The API may need a moment after its container starts, so try for up to 30 seconds.
+        # --fail treats 503 as a failure, so only a healthy 200 ends the loop early.
+        run: |
+          for _ in $(seq 1 30); do
+            if body=$(curl --silent --fail --max-time 5 http://localhost:5080/v1/health); then
+              echo "$body"
+              if [[ "$body" == '{"status":"healthy"'* ]]; then
+                exit 0
+              fi
+            fi
+            sleep 1
+          done
+          echo "::error::/v1/health didn't answer 200 with \"status\":\"healthy\" within 30 seconds."
+          exit 1
+      - name: Show the logs
+        if: failure()
+        run: docker compose logs
+      - name: Stop everything
+        if: always()
+        run: docker compose down -v

@@ -11,6 +11,8 @@
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
     <PackageReference Include="Testcontainers.PostgreSql" />
+    <!-- Runs the real API in memory, without a network port. -->
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
   </ItemGroup>
 
   <ItemGroup>
@@ -18,6 +20,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\Orah.Api\Orah.Api.csproj" />
     <ProjectReference Include="..\..\src\Orah.Infrastructure\Orah.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Orah.Worker\Orah.Worker.csproj" />
   </ItemGroup>
 </Project>

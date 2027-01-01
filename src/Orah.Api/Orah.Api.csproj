@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!--
+    The API host (ADR 0009): HTTP endpoints for the app. It uses Orah.Core and Orah.Infrastructure.
+    Nothing else may reference it (the architecture tests check that).
+  -->
+  <PropertyGroup>
+    <!--
+      Where `dotnet user-secrets` keeps this project's local settings, such as the connection
+      string when you run the API from an editor. They live in your user folder, never in the repo.
+    -->
+    <UserSecretsId>b33cfb8e-a2c8-4c29-96bc-c74e92cf40b0</UserSecretsId>
+
+    <!--
+      Each build writes the OpenAPI document to openapi/orah-api-v1.json, which is committed.
+      The app generates its types from it, and CI fails if it's out of date (research.md R9).
+    -->
+    <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/openapi</OpenApiDocumentsDirectory>
+    <OpenApiGenerateDocumentsOptions>--file-name orah-api-v1</OpenApiGenerateDocumentsOptions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <!-- Only for writing the OpenAPI file at build time. PrivateAssets keeps it out of the projects that use this one. -->
+    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Orah.Core\Orah.Core.csproj" />
+    <ProjectReference Include="..\Orah.Infrastructure\Orah.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

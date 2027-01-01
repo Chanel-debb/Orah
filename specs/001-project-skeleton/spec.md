@@ -8,7 +8,7 @@
 
 **Input**: User description: "The project skeleton for Orah (the Foundations milestone in docs/05-roadmap.md). Goal: a contributor can clone the repo and, by following one setup guide, run everything locally: the empty backend (API and worker), the database, and the Orah app on iPhone, Android and web. Every pull request is checked automatically: it builds, tests pass, code style and the architecture rules (ports and adapters) are enforced, every file has a license, and the PR title follows Conventional Commits. No Deb features yet: the app shows a placeholder screen that confirms it can reach the backend's health check. Follow docs/03-architecture/code-structure.md, docs/04-engineering-standards.md and the constitution."
 
-**Roadmap**: the "empty skeleton" item of [Foundations in code](../../docs/05-roadmap.md#foundations-in-code-about-3-to-5-weeks-of-work). The prototypes, the domain and the personality guide in that milestone are separate work.
+**Roadmap**: the "empty skeleton" item of [Foundations and First Deb](../../docs/05-roadmap.md#foundations-and-first-deb). The prototypes, the domain and the personality guide in that milestone are separate work.
 
 ## Clarifications
 
