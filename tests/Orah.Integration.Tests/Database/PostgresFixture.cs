@@ -34,4 +34,15 @@ public sealed class PostgresFixture : IAsyncLifetime
 
         return new NpgsqlConnectionStringBuilder(_container.GetConnectionString()) { Database = name }.ConnectionString;
     }
+
+    /// <summary>
+    /// Freezes the database: it stops answering, like a database that hangs or a network that
+    /// drops everything. <see cref="ResumeAsync"/> undoes it. Tests use this instead of stopping
+    /// the container, because a stopped container gets a new port when it starts again, and the
+    /// API, still running with the old connection string, could never reach it.
+    /// </summary>
+    public Task PauseAsync(CancellationToken cancellationToken) => _container.PauseAsync(cancellationToken);
+
+    /// <summary>Lets a paused database answer again, on the same port.</summary>
+    public Task ResumeAsync(CancellationToken cancellationToken) => _container.UnpauseAsync(cancellationToken);
 }

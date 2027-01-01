@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+  <!--
+    The Worker host (ADR 0009): background work such as scheduled reminders, later.
+    It uses Orah.Core only for now. Nothing else may reference it (the architecture tests check that).
+  -->
+  <ItemGroup>
+    <!-- The Worker SDK sets up the project, but the generic host itself comes from this package. -->
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Orah.Core\Orah.Core.csproj" />
+  </ItemGroup>
+</Project>

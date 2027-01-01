@@ -25,6 +25,7 @@
 | 8 | **Voice spoofing (later)** | Someone uses a cloned copy of your voice. | Voice ID tells Deb *who's talking*; it is not a password. Sensitive actions still need confirmation on your phone. |
 | 9 | **Your data reaches outside AI services** | Conversations are sent to a model or voice provider to generate replies. | Layered privacy ([ADR 0021](adr/0021-privacy-architecture.md)): Claude on Amazon Bedrock with zero retention (Anthropic has no access), hearing on the phone, training off everywhere, the minimum sent, and an optional Private mode on verifiable confidential computing. The app's "Who hears what" screen shows each service and its trust level. |
 | 10 | **An outside provider changes its terms or is breached** | A provider starts keeping or training on data. | Zero retention, so there's little to breach. Every provider is an adapter that can be swapped. ADR 0021's review triggers mean an immediate re-check. |
+| 11 | **The public health check gives too much away, or is flooded** | Anyone can call `/v1/health` without signing in, to learn about the server or to keep it busy. | It reveals only healthy or unhealthy for each part: no versions, hostnames or error text. Its database check gives up after 2 seconds. Rate limiting arrives with stage 1's Caddy ([ADR 0020](adr/0020-deployment-stages-and-running-costs.md)). |
 
 ## Permission levels
 

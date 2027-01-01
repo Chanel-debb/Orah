@@ -1,0 +1,93 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Orah API",
+    "version": "v1"
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "tags": [
+          "HealthEndpoints"
+        ],
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthPartName": {
+        "enum": [
+          "api",
+          "database"
+        ]
+      },
+      "HealthPartResponse": {
+        "required": [
+          "name",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/HealthPartName"
+          },
+          "status": {
+            "$ref": "#/components/schemas/HealthState"
+          }
+        }
+      },
+      "HealthResponse": {
+        "required": [
+          "status",
+          "parts"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/HealthState"
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HealthPartResponse"
+            }
+          }
+        }
+      },
+      "HealthState": {
+        "enum": [
+          "healthy",
+          "unhealthy"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "HealthEndpoints"
+    }
+  ]
+}

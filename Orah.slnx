@@ -1,7 +1,9 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Orah.Api/Orah.Api.csproj" />
     <Project Path="src/Orah.Core/Orah.Core.csproj" />
     <Project Path="src/Orah.Infrastructure/Orah.Infrastructure.csproj" />
+    <Project Path="src/Orah.Worker/Orah.Worker.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Orah.Architecture.Tests/Orah.Architecture.Tests.csproj" />

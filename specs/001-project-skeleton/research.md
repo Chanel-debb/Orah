@@ -37,7 +37,8 @@ Licenses were checked at the exact version, including every transitive package n
 |---------|---------|---------|----------|
 | Microsoft.AspNetCore.OpenApi | 10.0.16 | MIT | The OpenAPI contract ([standards §10](../../docs/04-engineering-standards.md#10-api-standards)) |
 | Microsoft.Extensions.ApiDescription.Server | 10.0.16 | MIT | Writes the OpenAPI file at build time, so the app's types can be generated from it |
-| Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore | 10.0.16 | MIT | The database part of the health check |
+| Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions | 10.0.16 | MIT | `IHealthCheck`, for the database part of the health check in Orah.Infrastructure. No dependencies. Replaced Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore while building PR 3 (see R11). |
+| Microsoft.Extensions.Hosting | 10.0.16 | MIT | The Worker's host. The Worker SDK doesn't include it. Added while building PR 3; its dependencies are all Microsoft.Extensions packages (MIT). |
 | Microsoft.EntityFrameworkCore, .Relational, .Design | 10.0.16 | MIT | Migrations ([data-model.md](../../docs/03-architecture/data-model.md)). `.Design` is build-time only. |
 | Npgsql.EntityFrameworkCore.PostgreSQL | 10.0.4 | PostgreSQL License (permissive, like MIT) | The PostgreSQL provider. Brings Npgsql 10.0.4 (same license). |
 | EFCore.NamingConventions | 10.0.1 | Apache-2.0 | snake_case names ([standards §9](../../docs/04-engineering-standards.md#9-database-changes)) |
@@ -181,6 +182,7 @@ Pinned to the commit SHA of the release shown ([standards §6](../../docs/04-eng
 
 - **Decision:** `GET /v1/health`, no sign-in. It returns `200` when every part is healthy and `503` when any part isn't, with the same small body in both cases ([contract](contracts/health-v1.openapi.yaml)). The database part runs with a 2-second timeout. The body never contains exception text, versions, hostnames or connection details.
 - **Where the logic lives:** the rule "the system is healthy only when every part is healthy" is a small `SystemHealth` model in `Orah.Core`, written test-first. `Orah.Api` turns ASP.NET Core's health report into it, then into the response. That keeps Core free of ASP.NET and gives Core.Tests a real first test ([data-model.md](data-model.md)).
+- **The database part** (changed while building PR 3): `DatabaseHealthCheck` in Orah.Infrastructure opens one new connection that isn't from the pool, with Npgsql's connect timeout set to the check's limit. EF Core's `AddDbContextCheck` was the plan, but when the database hangs instead of refusing connections, Npgsql ignores the health check's cancellation. Measured with Npgsql 10.0.4 against a paused database: a new connection waited 15 seconds (its default connect timeout), and a query on a pooled connection 60 seconds, because cancelling it needs the database to answer. Npgsql enforces its own connect timeout, so the new check always finishes in time and leaves nothing running.
 - **Alternatives:** use ASP.NET Core's `MapHealthChecks` response as is (it isn't in the OpenAPI document, so the app couldn't get generated types for it, and its default writer can include exception details). Leave Core empty (then Core.Tests and the architecture tests would have nothing real to check).
 
 ### R12. Checks on every PR

@@ -2,7 +2,7 @@
 
 Orah is an open source AI companion, and its assistant is named Deb.
 
-This guide takes you from a fresh clone to a working development setup on macOS, Windows or Linux. It grows with the code: today it covers the local database and the .NET backend's build and tests. The API and the app get their own sections as they arrive.
+This guide takes you from a fresh clone to a working development setup on macOS, Windows or Linux. It grows with the code: today it covers the backend (the database, the API and the Worker) and its checks. The app gets its own section when it arrives.
 
 ## What you need
 
@@ -44,9 +44,9 @@ export TESTINGPLATFORM_TELEMETRY_OPTOUT=1
 [Environment]::SetEnvironmentVariable('TESTINGPLATFORM_TELEMETRY_OPTOUT', '1', 'User')
 ```
 
-## The local database
+## Run the backend
 
-Orah uses PostgreSQL with the pgvector extension. Docker runs it for you, so you don't install PostgreSQL yourself. Docker must be running for these steps.
+The backend is four parts: PostgreSQL with the pgvector extension, a migration step that sets up the database, the API, and the Worker. Docker runs all of them, so you don't install PostgreSQL yourself. Docker must be running for these steps.
 
 **Once, after cloning:** copy the local settings file. It holds the local database's user, name and password. They are for your machine only and aren't secrets, and Git ignores your copy.
 
@@ -55,7 +55,33 @@ Orah uses PostgreSQL with the pgvector extension. Docker runs it for you, so you
 | macOS and Linux | `cp .env.example .env` |
 | Windows (PowerShell) | `Copy-Item .env.example .env` |
 
-**Start the database and apply the migrations:**
+### Everything in Docker
+
+**Start everything:**
+
+```
+docker compose up --build --wait
+```
+
+This builds the images, starts the database, applies the migrations, then starts the API and the Worker. It returns when they are all running. The first time takes a few minutes, because Docker downloads the base images.
+
+**Check that it works:**
+
+```
+curl http://localhost:5080/v1/health
+```
+
+You should see `{"status":"healthy","parts":[{"name":"api","status":"healthy"},{"name":"database","status":"healthy"}]}`. If the database is down, the API answers `503` with `"database"` set to `"unhealthy"`.
+
+**See the logs:** `docker compose logs api` (or `worker`, `db`, `migrate`). Each line is one JSON object.
+
+**Stop everything:** `docker compose down`. Your data stays in a Docker volume and is there the next time you start.
+
+### The API or Worker from an editor
+
+To debug the API or the Worker, run only the database in Docker, and the rest from your editor or the command line.
+
+**1. Start the database and apply the migrations:**
 
 ```
 docker compose run --build --rm migrate
@@ -63,9 +89,32 @@ docker compose run --build --rm migrate
 
 This starts the database, waits until it's ready, applies any migrations it doesn't have yet, and stops with the result. The database keeps running afterwards, at `127.0.0.1:5433`, reachable only from your machine. (It uses 5433 instead of PostgreSQL's usual 5432, so it can run next to another PostgreSQL.) Run the same command again whenever you pull new migrations: it applies only the ones that are missing.
 
-**Stop the database:** `docker compose down`. Your data stays in a Docker volume and is there the next time you start it.
+**2. Once: tell the API where the database is.** The connection string goes in .NET user secrets, which live in your user folder, never in the repo. The values are the ones in `.env.example`; if you changed them in your `.env`, use yours.
 
-**If port 5433 is already in use**, another program on your machine has it. Stop that program, then run the command again.
+```
+dotnet user-secrets set ConnectionStrings:Orah "Host=localhost;Port=5433;Database=orah;Username=orah;Password=orah-local-only" --project src/Orah.Api
+```
+
+**3. Run it:**
+
+| Part | Command |
+|------|---------|
+| API, at http://localhost:5080 | `dotnet run --project src/Orah.Api` |
+| Worker | `dotnet run --project src/Orah.Worker` |
+
+Your editor's Run and Debug button runs the same thing. The API uses the `Orah.Api` profile in `src/Orah.Api/Properties/launchSettings.json`: the Development environment (which reads the user secrets), port 5080, and the Expo web address as the one origin browsers may call it from. In Development, the API also serves its OpenAPI document at http://localhost:5080/openapi/v1.json.
+
+If the API is also running in Docker, stop that one first (`docker compose stop api`), because both use port 5080.
+
+### If something goes wrong
+
+| What you see | What it means | What to do |
+|--------------|---------------|------------|
+| `required variable ... is missing a value: Copy .env.example to .env first` | There's no `.env` file. | Copy it, as in "Once, after cloning" above. |
+| An error that mentions the Docker daemon, `docker.sock` or `dockerDesktopLinuxEngine` | Docker isn't running. | Start Docker Desktop (or the Docker service on Linux), wait until it's ready, and run the command again. |
+| `port is already allocated`, `address already in use` or `ports are not available` | Another program has port 5080 (the API) or 5433 (the database). Often it's an API still running from your editor, or another project's container. | Stop that program, then run the command again. To find it: `lsof -i :5080` on macOS and Linux, or `Get-NetTCPConnection -LocalPort 5080` in PowerShell. |
+| The API stops at once with `The connection string ConnectionStrings:Orah is not set` | Running from an editor without the user secret. | Do step 2 of "The API or Worker from an editor". |
+| `/v1/health` answers `503` with `"database":"unhealthy"` | The API is running, but it can't reach the database. | Check that the database is running (`docker compose ps`) and, when running from an editor, that the user secret has the right port (5433). |
 
 ## Backend checks
 

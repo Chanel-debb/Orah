@@ -27,26 +27,26 @@ paths:
               schema: { $ref: "#/components/schemas/HealthResponse" }
 components:
   schemas:
-    HealthStatus:
+    HealthState:
       type: string
       enum: [healthy, unhealthy]
     HealthPartName:
       type: string
       enum: [api, database]
-    HealthPart:
+    HealthPartResponse:
       type: object
       additionalProperties: false
       required: [name, status]
       properties:
         name: { $ref: "#/components/schemas/HealthPartName" }
-        status: { $ref: "#/components/schemas/HealthStatus" }
+        status: { $ref: "#/components/schemas/HealthState" }
     HealthResponse:
       type: object
       additionalProperties: false
       required: [status, parts]
       properties:
-        status: { $ref: "#/components/schemas/HealthStatus" }
+        status: { $ref: "#/components/schemas/HealthState" }
         parts:
           type: array
           minItems: 1
-          items: { $ref: "#/components/schemas/HealthPart" }
+          items: { $ref: "#/components/schemas/HealthPartResponse" }
