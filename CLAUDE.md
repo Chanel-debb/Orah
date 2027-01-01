@@ -4,7 +4,7 @@ Orah is an open source AI companion; the assistant is named Deb. Start with [doc
 
 ## Current phase
 
-**Phase 0: planning** ✅ done (2026-12-13). **Next: Foundations** ([docs/05-roadmap.md](docs/05-roadmap.md)).
+**Phase 0: planning** ✅ done (2026-12-13). **Now: Foundations and First Deb**, in the order set in [docs/05-roadmap.md](docs/05-roadmap.md). After skeleton PR 4 come secret scanning and First Deb. Skeleton PRs 5 to 8 wait until after the prototypes.
 
 1. Vision and principles (`docs/00-vision.md`) ✅ draft
 2. Users and scope (`docs/01-users-and-scope.md`) ✅ draft

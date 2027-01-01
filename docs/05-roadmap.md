@@ -1,6 +1,6 @@
 # 05. Roadmap
 
-> Status: Draft · Last updated: 2026-12-12 · Owner: Deborah
+> Status: Draft · Last updated: 2026-12-31 · Owner: Deborah
 
 Where Orah is going, in order. **Orah moves by milestones, not dates.** When one milestone is done and Deborah is ready, the next one starts, whether that's in December or months later. There are no deadlines.
 
@@ -18,7 +18,7 @@ What's *in* each release is set in [01-users-and-scope.md](01-users-and-scope.md
 
 ```mermaid
 flowchart LR
-    P0[Phase 0<br/>plans and decisions] --> F[Foundations<br/>in code]
+    P0[Phase 0<br/>plans and decisions] --> F[Foundations<br/>and First Deb]
     F --> V1[v0.1<br/>Deb in your pocket]
     V1 --> V2[v0.2<br/>Deb gets your vibe]
     V2 --> V3[v0.3<br/>Deb has your back]
@@ -34,24 +34,33 @@ flowchart LR
 | 7: this roadmap | ✅ |
 | 8: open source readiness (license, CONTRIBUTING, SECURITY, code of conduct), then make the repo public | ✅ |
 
-The repo is public, so the free GitHub protections from [04-engineering-standards.md](04-engineering-standards.md) are on: a ruleset on `main`, secret scanning with push protection, Dependabot alerts and private vulnerability reporting. CodeQL gets switched on with the first code, since it needs code to scan.
+The repo is public, so the free GitHub protections from [04-engineering-standards.md](04-engineering-standards.md) are on: a ruleset on `main`, secret scanning with push protection, Dependabot alerts and private vulnerability reporting. CodeQL comes with the rest of the skeleton (step 9 below).
 
-## Foundations in code (about 3 to 5 weeks of work)
+## Foundations and First Deb
 
-Getting everything ready so the first feature is about Deb, not setup:
+**Reordered on 2026-12-31.** The goal is a Deb you can talk to as early as possible, so using her decides what comes next. Everything not needed for that waits.
 
-- **Spec Kit** set up in the repo.
-- **The empty skeleton:** the .NET solution and projects from [code-structure.md](03-architecture/code-structure.md), shared build settings, the Expo app running on iPhone, Android and web, local Docker (PostgreSQL with pgvector), and CI passing on all of it.
-- **[Deb's personality guide](06-personality-guide.md), first draft:** her energy, how she follows up, how she responds to each mood, and what she'd never say.
-- **Buy the domain.** Passkeys need it ([ADR 0017](adr/0017-sign-in.md)).
-- **Prototype 1, voice reply speed:** a voice note goes through on-device transcription, Claude on Amazon Bedrock and Deb's ElevenLabs voice, then plays back. The target is about 3 seconds. This also confirms zero retention for Claude on Bedrock ([ADR 0021](adr/0021-privacy-architecture.md)).
-- **Prototype 2, Deb speaking on a locked phone:** a push notification plays a short clip in Deb's voice on iPhone and Android ([ADR 0011](adr/0011-deb-voice-in-notifications.md)).
+| # | Step | Status |
+|---|------|--------|
+| 1 | Spec Kit, and [Deb's personality guide](06-personality-guide.md), first draft | ✅ |
+| 2 | Skeleton PRs 1 and 2: the .NET solution, architecture rules, CI, the database | ✅ |
+| 3 | Skeleton PR 3: the API and Worker, with the health check | Now |
+| 4 | Skeleton PR 4: the app on iPhone, Android and web, connected to the API | |
+| 5 | Secret scanning in CI (from skeleton PR 6), before any API key exists | |
+| 6 | **First Deb:** you type, she answers in her personality | |
+| 7 | **Prototype 1, voice reply speed:** on-device transcription, Claude on Bedrock and Deb's ElevenLabs voice, in about 3 seconds | |
+| 8 | **Prototype 2, Deb speaking on a locked phone:** a push notification plays a short clip in her voice on iPhone and Android ([ADR 0011](adr/0011-deb-voice-in-notifications.md)) | |
+| 9 | The rest of the skeleton: native builds in CI (PR 5), the other checks (PR 6), Dependabot, local checks and image builds (PR 7), fresh-machine tests (PR 8) | |
 
-**Done when** CI is green on the empty app and both prototypes have answers. If a prototype fails, the related ADR gets revisited before milestone 1 starts.
+**First Deb** is the smallest real Deb: text only, for Deborah only, running on her own laptop. No sign-in, voice or long-term memory yet, and never open to the internet. Before any real conversation, a test call confirms zero retention for Claude on Amazon Bedrock ([ADR 0021](adr/0021-privacy-architecture.md)). It's the first slice of milestone 1, not throwaway code.
+
+**Buy the domain** before sign-in gets built, because passkeys need it ([ADR 0017](adr/0017-sign-in.md)).
+
+**Done when** Deborah has chatted with First Deb for a week, both prototypes have answers, and CI is green. If a prototype fails, the related ADR gets revisited. Then comes a look back: what did she miss most? That decides the order of the milestones below, and what moves to v0.2.
 
 ## v0.1 "Deb in your pocket"
 
-Built in the order from [01-users-and-scope.md](01-users-and-scope.md), so Deb comes alive early.
+The starting order comes from [01-users-and-scope.md](01-users-and-scope.md). The look back after First Deb can change it.
 
 | # | Milestone | Rough size | What the demo shows |
 |---|-----------|------------|---------------------|
